@@ -1,0 +1,1151 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Пережили зміну</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: фон-полотно з новорічною сценою позаду, зверху меню зліва, праворуч скляні картки. Три теми: темна (основна), світла, авто. Акценти: синій, рожевий, помаранчевий. */
+:root{
+  --bg:#070a14;--fg:#f1f3fa;--muted:#9aa2b8;--dim:#646d86;
+  --blue:#4da3ff;--pink:#ff5fa2;--orange:#ff9a52;--ok:#3ddc97;--gold:#f2c14e;
+  --t1:rgba(255,255,255,.04);--t2:rgba(255,255,255,.07);--t3:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.1);--line-soft:rgba(255,255,255,.06);
+  --card-a:rgba(255,255,255,.065);--card-b:rgba(255,255,255,.02);
+  --nav-bg:rgba(9,11,20,.82);--seg-bg:#f1f3fa;--seg-fg:#0a0d14;--toast-bg:#f1f3fa;--toast-fg:#0a0d14;
+  --opt-bg:#10131a;--ring-bg:rgba(255,255,255,.08);
+  --grad:linear-gradient(135deg,#4da3ff,#9b6bff 55%,#ff5fa2);
+  --f-body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f6f1f7;--fg:#1b1d33;--muted:#5b607a;--dim:#8a8fa6;
+  --blue:#2c73e0;--pink:#e0357f;--orange:#e8742a;--ok:#119a62;--gold:#b9850a;
+  --t1:rgba(20,24,60,.04);--t2:rgba(20,24,60,.07);--t3:rgba(20,24,60,.12);
+  --line:rgba(20,24,60,.13);--line-soft:rgba(20,24,60,.08);
+  --card-a:rgba(255,255,255,.86);--card-b:rgba(255,255,255,.62);
+  --nav-bg:rgba(255,255,255,.88);--seg-bg:#1b1d33;--seg-fg:#fff;--toast-bg:#1b1d33;--toast-fg:#fff;
+  --opt-bg:#fff;--ring-bg:rgba(20,24,60,.09);
+  --grad:linear-gradient(135deg,#2c73e0,#8a5cf0 55%,#e0357f);color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f6f1f7;--fg:#1b1d33;--muted:#5b607a;--dim:#8a8fa6;
+  --blue:#2c73e0;--pink:#e0357f;--orange:#e8742a;--ok:#119a62;--gold:#b9850a;
+  --t1:rgba(20,24,60,.04);--t2:rgba(20,24,60,.07);--t3:rgba(20,24,60,.12);
+  --line:rgba(20,24,60,.13);--line-soft:rgba(20,24,60,.08);
+  --card-a:rgba(255,255,255,.86);--card-b:rgba(255,255,255,.62);
+  --nav-bg:rgba(255,255,255,.88);--seg-bg:#1b1d33;--seg-fg:#fff;--toast-bg:#1b1d33;--toast-fg:#fff;
+  --opt-bg:#fff;--ring-bg:rgba(20,24,60,.09);
+  --grad:linear-gradient(135deg,#2c73e0,#8a5cf0 55%,#e0357f);color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.45;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:18px 104px}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none;display:block}
+.ctree{position:fixed;left:0;top:0;z-index:41;pointer-events:none;opacity:0;will-change:transform}
+.ctree.on{opacity:1}
+.ctree .b{animation:blink 1.4s infinite}
+.ctree .b:nth-of-type(2){animation-delay:.35s}.ctree .b:nth-of-type(3){animation-delay:.7s}.ctree .b:nth-of-type(4){animation-delay:1.05s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+svg.i{display:block;flex:none}
+
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1320px;margin:0 auto}
+.side{display:none}
+.main{min-width:0}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;margin-bottom:16px}
+.topbar h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.ctrls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.sg{display:inline-flex;padding:3px;gap:2px;border-radius:12px;background:var(--t2);border:1px solid var(--line)}
+.sg button{display:grid;place-items:center;min-width:34px;height:30px;padding:0 9px;border:0;border-radius:9px;background:none;color:var(--muted);font-size:12.5px;font-weight:700}
+.sg button[aria-pressed="true"]{background:var(--seg-bg);color:var(--seg-fg)}
+.sel{background:var(--t2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--fg);min-width:0}
+.sel option{background:var(--opt-bg);color:var(--fg)}
+.only-d{display:none}
+
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:2px;
+  padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+  background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0;background:none;border:0;border-radius:12px;padding:7px 2px;font-size:11px;font-weight:600;color:var(--muted)}
+.nav-btn span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-btn[aria-current="page"]{color:var(--blue);background:var(--t2)}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.15}
+.brand small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--muted)}
+
+.card{background:linear-gradient(165deg,var(--card-a),var(--card-b));border:1px solid var(--line);border-radius:20px;padding:18px;min-width:0;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-h h2{font-size:15px;font-weight:600}
+.card-h .muted{font-size:12.5px}
+.dash{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"hero" "obey" "month" "vibe" "after" "top" "stats" "ach"}
+.a-hero{grid-area:hero}.a-obey{grid-area:obey}.a-month{grid-area:month}.a-vibe{grid-area:vibe}.a-after{grid-area:after}.a-top{grid-area:top}.a-stats{grid-area:stats}.a-ach{grid-area:ach}
+.col{display:flex;flex-direction:column;gap:14px}
+.two{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+</style>
+<style>
+/* профіль */
+.hero{display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+.who-block{display:flex;align-items:center;gap:14px;min-width:0}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;flex:none}
+.av.lg{width:68px;height:68px;font-size:28px;box-shadow:0 0 0 3px var(--t3),0 0 26px rgba(255,95,162,.35)}
+.av.sm{width:26px;height:26px;font-size:11px}
+.av.sq{border-radius:12px}
+.greet{font-size:13.5px;color:var(--muted)}
+.hero h2{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.slogan{font-size:13.5px;color:var(--muted);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--t2);border:1px solid var(--line);font-size:13px;font-weight:600}
+.chip b{font-family:var(--f-mono)}
+.trophies{display:flex;gap:10px;align-items:center}
+.badge{width:54px;height:60px;display:grid;place-items:center;font-size:24px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  background:linear-gradient(160deg,#ffd978,#ff9a52);filter:drop-shadow(0 0 10px rgba(255,154,82,.45))}
+.badge.sm{width:42px;height:46px;font-size:19px}
+.badge.off{background:var(--t3);filter:grayscale(1);opacity:.5}
+.spark{width:100%;height:auto;display:block}
+
+/* секції дій */
+.sec-ico{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--t2);color:var(--pink);flex:none}
+.sec-t{display:flex;align-items:center;gap:12px;min-width:0}
+.sec-t h2{font-size:16px;font-weight:600;line-height:1.2}
+.sec-t p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.sec-prog{font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.rows{display:flex;flex-direction:column;gap:8px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) 26px;gap:12px;align-items:center;text-align:left;width:100%;
+  background:var(--t1);border:1px solid var(--line-soft);border-radius:14px;padding:11px 12px;transition:background .15s,border-color .15s}
+.row:hover{background:var(--t2)}
+.row:active{transform:scale(.99)}
+.row .em{font-size:24px;line-height:1;text-align:center}
+.row .tx{font-weight:500;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.row .meta{display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.ck{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--t3);display:grid;place-items:center;color:transparent}
+.row.done{background:color-mix(in srgb,var(--ok) 11%,transparent);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.row.done .ck{background:var(--ok);border-color:var(--ok);color:#04150e}
+.pill{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:700;color:#1c1a16;vertical-align:1px}
+.pill.bronze{background:#c88a4d}.pill.silver{background:#b7c0cc}.pill.gold{background:#f2c14e}
+.xbtn{background:none;border:1px solid var(--line-soft);border-radius:12px;color:var(--dim);padding:0 10px;font-size:12px;font-weight:600}
+.xbtn.arm{color:#ff6b5e;border-color:#ff6b5e}
+.addrow{margin-top:10px}
+.linkbtn{background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;font-size:13.5px}
+.addf{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-top:4px}
+.addf .full{grid-column:1/-1;display:flex;gap:8px}
+input[type=text]{width:100%;min-width:0;background:var(--t2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);font-size:15px}
+input[type=text]::placeholder{color:var(--dim)}
+.btn{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700}
+.btn.ghost{background:var(--t2);color:var(--fg);border:1px solid var(--line)}
+
+/* топ-блок на кабінеті */
+.top-list{display:flex;flex-direction:column;gap:8px}
+.top-row{display:grid;grid-template-columns:24px 40px minmax(0,1fr) auto 12px;gap:12px;align-items:center;padding:9px 12px;border-radius:14px;border:1px solid var(--line-soft);background:var(--t1);text-align:left;width:100%}
+.top-row .rk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--t3);font-family:var(--f-mono);font-size:12px;font-weight:700}
+.top-row.first{border-color:color-mix(in srgb,var(--gold) 65%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 16%,transparent),var(--t1))}
+.top-row.first .rk{background:color-mix(in srgb,var(--gold) 35%,transparent);color:var(--gold)}
+.top-row.me{box-shadow:0 0 0 1px color-mix(in srgb,var(--pink) 45%,transparent)}
+.top-row b{font-weight:600;font-size:14px;display:block}
+.top-row small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.top-row .sc{font-family:var(--f-mono);font-weight:700;font-size:17px;white-space:nowrap}
+.top-row .sc i{font-style:normal;font-size:11px;color:var(--muted);margin-left:2px}
+.top-row .chev{color:var(--dim)}
+.who-t{min-width:0}
+
+/* сторінка топу */
+.top-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.eyebrow{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.top-head h2{font-size:22px;font-weight:700;margin-top:3px}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;border-radius:16px;background:var(--t1);border:1px solid var(--line)}
+.ptabs button{border:1px solid transparent;background:none;border-radius:11px;padding:8px 14px;font-size:14px;color:var(--muted);font-weight:500}
+.ptabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--blue) 20%,transparent);border-color:color-mix(in srgb,var(--blue) 55%,transparent);color:var(--fg)}
+.fbtn{border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold);border-radius:12px;padding:9px 14px;font-weight:700;font-size:13px}
+.formula{margin-top:14px;padding:14px;border-radius:14px;background:var(--t1);border:1px solid var(--line-soft);display:grid;gap:8px;font-size:14px}
+.formula div{display:flex;justify-content:space-between;gap:12px}
+.formula b{font-family:var(--f-mono)}
+.tcount{font-size:11.5px;color:var(--muted)}
+.lead-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line-soft);background:var(--t1)}
+.lead-row .sec-ico{width:34px;height:34px}
+.lead-row b{display:block;font-size:14px;font-weight:600}
+.lead-row small{display:block;font-size:12px;color:var(--muted)}
+
+/* статистика-картка */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.ring-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ring{position:relative;width:132px;height:132px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-size:30px;font-weight:600;line-height:1}
+.ring .c span{font-size:12px;color:var(--muted);margin-top:4px}
+.figs{display:grid;gap:10px}
+.fig b{display:block;font-family:var(--f-mono);font-size:22px;font-weight:700;line-height:1.1}
+.fig span{font-size:12px;color:var(--muted)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end}
+.wk-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wk-chip{font-family:var(--f-mono);font-size:11px;padding:2px 7px;border-radius:7px;background:var(--t3);height:20px;line-height:16px}
+.wk-chip.hid{visibility:hidden}
+.wk-track{position:relative;width:10px;height:96px;border-radius:6px;background:var(--t2)}
+.wk-fill{position:absolute;left:0;right:0;bottom:0;border-radius:6px;background:linear-gradient(180deg,#5db0ff,#8f6bff);box-shadow:0 0 12px rgba(110,130,255,.45)}
+.wk-col.today .wk-fill{background:linear-gradient(180deg,#ffb36b,#ff5fa2);box-shadow:0 0 12px rgba(255,95,162,.5)}
+.wk-col small{font-size:11.5px;color:var(--muted)}
+.wk-col.today small{color:var(--fg);font-weight:700}
+
+/* досягнення */
+.ach-list{display:flex;flex-direction:column;gap:12px}
+.ach{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center}
+.ach b{font-size:14px;font-weight:600}
+.ach small{display:block;font-size:12px;color:var(--muted)}
+.mini{height:5px;border-radius:3px;background:var(--t2);overflow:hidden;margin-top:6px}
+.mini i{display:block;height:100%;background:var(--grad);border-radius:3px}
+.ach.done .mini i{background:var(--ok)}
+
+/* стрічка */
+.feed{display:flex;flex-direction:column;gap:10px;max-width:720px}
+.post{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px 12px;padding:14px}
+.who-line{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:13.5px}
+.what{margin-top:3px;overflow-wrap:anywhere}
+.post.bingo{border-color:color-mix(in srgb,var(--orange) 60%,transparent)}
+.reacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.react{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);background:var(--t1);border-radius:999px;padding:3px 10px;font-size:14px}
+.react span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.react.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,transparent)}
+.react.on span{color:var(--fg)}
+.empty{padding:26px 14px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+
+/* статистика: сторінка */
+.heat{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--t2);display:block}
+.heat i.l1{background:color-mix(in srgb,var(--pink) 30%,transparent)}.heat i.l2{background:color-mix(in srgb,var(--pink) 52%,transparent)}.heat i.l3{background:color-mix(in srgb,var(--pink) 76%,transparent)}.heat i.l4{background:var(--pink);box-shadow:0 0 8px color-mix(in srgb,var(--pink) 60%,transparent)}
+.heat i.fut{background:transparent;border:1px dashed var(--line)}
+.legend{display:flex;align-items:center;gap:4px;margin-top:10px;font-size:12px;color:var(--muted)}
+.legend i{width:12px;height:12px;border-radius:3px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.segb{border:1px solid var(--line);background:var(--t1);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.segb[aria-pressed="true"]{background:var(--seg-bg);color:var(--seg-fg);border-color:var(--seg-bg)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:26px 60px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13.5px}
+.track{height:10px;border-radius:6px;background:var(--t2);overflow:hidden}
+.track i{display:block;height:100%;background:var(--grad);border-radius:6px}
+.bar-row.lead .track i{background:linear-gradient(90deg,#3ddc97,#4da3ff)}
+.title-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.title-row .t-em{font-size:22px}
+.title-row small{display:block;color:var(--muted);font-size:12px}
+
+/* бінго */
+.bingo-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px}
+.bingo-head .status{font-size:14px;color:var(--muted)}
+.bingo-head .status b{color:var(--fg);font-family:var(--f-mono)}
+.prog{height:8px;border-radius:5px;background:var(--t2);overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:var(--grad);border-radius:5px;transition:width .2s}
+.shout{font-size:22px;font-weight:700;text-align:center;padding:16px;border-radius:16px;color:#fff;background:linear-gradient(120deg,#ff8a3d,#ff5fa2 55%,#8f6bff);box-shadow:0 0 34px rgba(255,95,162,.35)}
+.shout small{display:block;font-size:13px;font-weight:500;opacity:.92;margin-top:2px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(80px,auto);gap:6px}
+.cell{display:grid;place-items:center;text-align:center;background:var(--t1);border:1px solid var(--line);border-radius:12px;padding:5px 3px;min-width:0;
+  font-size:clamp(8.5px,2.35vw,12px);line-height:1.2;overflow-wrap:break-word;hyphens:auto;transition:background .12s,transform .12s}
+.cell:active{transform:scale(.96)}
+.cell.on{background:var(--grad);border-color:transparent;color:#fff;font-weight:600}
+.cell.free{border-style:dashed;color:var(--muted);font-family:var(--f-mono);font-weight:700;font-size:12px;cursor:default}
+.cell.free.on{background:color-mix(in srgb,var(--orange) 20%,transparent);color:var(--orange);border-color:color-mix(in srgb,var(--orange) 55%,transparent)}
+.suggest{display:flex;flex-wrap:wrap;gap:8px}
+.suggest input{flex:1 1 200px}
+.note{font-size:12.5px;color:var(--muted)}
+.foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.foot .linkbtn{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.foot .linkbtn.warn{color:var(--orange)}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;transform:translate(-50%,16px);max-width:calc(100% - 32px);
+  background:var(--toast-bg);color:var(--toast-fg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:680px){
+  .dash{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"hero hero" "obey month" "vibe after" "top ach" "stats stats"}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid5{grid-auto-rows:minmax(104px,auto);gap:8px}
+  .cell{font-size:12.5px}
+  .bar-row{grid-template-columns:26px 80px minmax(0,1fr) 40px}
+}
+@media (min-width:1040px){
+  body{padding-block:24px 32px}
+  .shell{grid-template-columns:220px minmax(0,1fr);gap:24px}
+  .side{display:flex;flex-direction:column;gap:6px;position:sticky;top:24px;align-self:start;height:calc(100vh - 48px);min-height:520px;
+    padding:18px 14px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(170deg,var(--card-a),var(--card-b));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .side .brand{padding:4px 8px 18px}
+  .side .nav-btn{flex-direction:row;gap:12px;flex:none;justify-content:flex-start;padding:11px 12px;font-size:14.5px}
+  .side .who{margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .bnav{display:none}
+  .only-m{display:none!important}
+  .only-d{display:block}
+  .topbar h1{font-size:26px}
+  #toast{bottom:24px}
+  .dash{grid-template-columns:repeat(12,minmax(0,1fr));
+    grid-template-areas:
+     "hero hero hero hero hero hero hero hero top top top top"
+     "obey obey obey obey obey obey month month month month month month"
+     "vibe vibe vibe vibe vibe vibe after after after after after after"
+     "stats stats stats stats stats stats stats ach ach ach ach ach"}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.auth-layer{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(5,8,18,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.auth-layer.hidden{display:none}
+.auth-panel{width:min(100%,440px);padding:28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(165deg,rgba(26,31,53,.97),rgba(12,15,28,.97));box-shadow:0 24px 90px rgba(0,0,0,.4);color:#f1f3fa}
+.auth-brand{font-size:25px;font-weight:800;letter-spacing:-.03em}
+.auth-sub{margin:5px 0 20px;color:#b5bdd1}
+.auth-panel form{display:grid;gap:12px}
+.auth-panel label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#dce2f2}
+.auth-panel input{width:100%;padding:12px 13px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:inherit}
+.auth-panel input::placeholder{color:#8791aa}
+.auth-submit{width:100%;margin-top:5px}
+.auth-switch{width:100%;margin-top:16px;padding:8px;border:0;background:none;color:#80baff;font-weight:600}
+.auth-note{margin-top:12px;font-size:12px;color:#929db7;text-align:center}
+.auth-message{margin:0 0 14px;padding:10px 12px;border:1px solid rgba(77,163,255,.35);border-radius:12px;background:rgba(77,163,255,.12);font-size:13px;color:#e3edff}
+.auth-spinner{width:30px;height:30px;margin:18px auto 0;border:3px solid rgba(255,255,255,.2);border-top-color:#ff5fa2;border-radius:50%;animation:authspin .8s linear infinite}
+@keyframes authspin{to{transform:rotate(360deg)}}
+.auth-logout{font-size:12px;padding:8px 12px}
+.who{display:flex;align-items:center;gap:8px;margin-top:18px;padding:12px;border-top:1px solid var(--line);font-size:13px}
+@media(min-width:900px){.auth-panel{padding:34px}}
+</style>
+
+<div class="shell">
+  <aside class="side" id="side"></aside>
+  <div class="main">
+    <header class="topbar">
+      <h1 id="ttl"></h1>
+      <div class="ctrls" id="ctrls"></div>
+    </header>
+    <main id="app"></main>
+    <div class="foot">
+      <span id="footTxt"></span>
+      <button class="linkbtn" id="reset" type="button"></button>
+    </div>
+  </div>
+</div>
+<nav class="bnav" id="bnav"></nav>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="ctree" id="ctree" aria-hidden="true"><svg viewBox="0 0 30 36" width="30" height="36"><path d="M15 2l2 4.4 4.8.6-3.5 3.3.9 4.7L15 12.7l-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#ffd54a" transform="translate(0 -1) scale(1)"/><path d="M15 8l7 9h-4l6 8h-5l7 8H4l7-8H6l6-8H8z" fill="#1f9d57"/><rect x="13" y="32" width="4" height="4" fill="#7a4a24"/><circle class="b" cx="13" cy="19" r="1.6" fill="#ff5fa2"/><circle class="b" cx="18" cy="24" r="1.6" fill="#ff9a52"/><circle class="b" cx="11" cy="27" r="1.6" fill="#4da3ff"/><circle class="b" cx="19" cy="30" r="1.6" fill="#fff"/></svg></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="auth-layer" id="auth-layer"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+"use strict";
+var PKEY="perezhyly-prefs",DAY=864e5;
+var SUPABASE_URL="https://hmoqowvtcejusynlgbxj.supabase.co";
+var SUPABASE_PUBLISHABLE_KEY="sb_publishable_vOJAjvsqfnqbq2NrLzm92Q_ujjsptmF";
+var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+var currentUser=null, currentProfile=null, authMode="login", cloudLoading=false, loadingUserId=null;
+var PL_BINGO=[
+ "Skaner nie działa","Nie mam noża","Jak włączyć światło?","Co jest na obiad?","Co on powiedział, bo nie słyszałem?","Potrzebuję medyka","Można już iść?","Zgłaszam","Idziemy na wodę","Gdzie jest lider?","Jaką mamy przerwę?","Sasha, zgłoś","Tam ktoś jest?","Idę do toalety jak coś","W końcu jutro wolne","Na tej stacji już ktoś stoi","Poproszę badge","Nie ma kartonów na buty","Podjedź pod G3","Chcę mi się spać","Jaki mam rate?","Czy 83% to jest dużo?","Nie mam taśmiarki","Tylko jedno pytanko"];
+var PL_BINGO2=[
+ "\"Jaką mamy przerwę?\"","Czerwony andon wyje minutę przed rozpoczęciem przerwy","\"Na jakiej stacji jesteś?\" - \"Nie pamiętam\"","\"A gdzie jest lider?\"","\"W końcu jutro wolne\"","\"Przyszedłem tylko dorobić\"","Czeka na pozwolenie zalogować się","Czerwony andon wyje minutę po skończeniu przerwy","Dziwi się każdemu komentarzowi klienta","Ekspert od \"mam wywalone na wszystko\"","Certyfikowana męczybuła: złapie cię i nie puści","Pilna wizyta do medyka w trakcie najgorszego młynu","Mistrz jednoosobowych debat","\"Skaner mi nie działa\"","Ten sam co nie lubi dzwonić andonem","Musi pomacać i pogrzebać, bo inaczej praca nie idzie","\"Co jest na obiad???\"","Ktoś zaginął po przerwie, bo pomylił linke","\"Ile zostało do przerwy?\"","\"Ten nie robi błędów, kto stoi w miejscu, ja natomiast zapierdalam\"","„Idę do toalety jak coś”"];
+var REACTS=["😂","💪","🫶","😭"];
+var USERS=[];
+var SECS=[
+ {id:"obey",icon:"shield",w:1},{id:"month",icon:"award",w:3},{id:"vibe",icon:"smile",w:.5},{id:"after",icon:"moon",w:1}
+];
+var DEF=[
+ {id:"shift",sec:"obey",emoji:"🥲",p:.55,text:{uk:"Ще одну зміну пережито",pl:"Kolejna zmiana przeżyta"}},
+ {id:"lunch",sec:"obey",emoji:"🍽️",p:.45,text:{uk:"Дожито до обіду",pl:"Dotrwane do obiadu"}},
+ {id:"brk",sec:"obey",emoji:"⏱️",p:.35,text:{uk:"Перерва нарешті настала",pl:"Przerwa w końcu nadeszła"}},
+ {id:"audit",sec:"obey",emoji:"🔍",p:.2,text:{uk:"Знову коханий аудит",pl:"Znowu ukochany audyt"}},
+ {id:"andon",sec:"obey",emoji:"🚨",p:.25,text:{uk:"Скільки можна звонити в той довбаний Андон?",pl:"Ile można dzwonić na ten cholerny Andon?"}},
+ {id:"gossip",sec:"obey",emoji:"🗣️",p:.3,text:{uk:"Плітки в пріоритеті, робота почекає",pl:"Plotki priorytetem, praca poczeka"}},
+ {id:"cover",sec:"month",emoji:"🤝",p:.1,text:{uk:"Підміна колеги",pl:"Zastępstwo za kolegę"}},
+ {id:"extra",sec:"month",emoji:"➕",p:.1,text:{uk:"Взято додаткову зміну",pl:"Wzięta dodatkowa zmiana"}},
+ {id:"inst",sec:"month",emoji:"📣",p:.1,text:{uk:"Піду наведу шуму на ролі інструктора",pl:"Idę narobić hałasu w roli instruktora"}},
+ {id:"help",sec:"vibe",emoji:"🙃",p:.25,text:{uk:"Народжене казати «від'їбіться», змушене відповідати «так, звісно допоможу».",pl:"Urodzone, żeby mówić „odczep się”, zmuszone odpowiadać „tak, jasne, pomogę”."}},
+ {id:"cool",sec:"vibe",emoji:"✨",p:.3,text:{uk:"Не можу працювати: усі сили йдуть на те, щоб бути прикольним.",pl:"Nie mogę pracować: wszystkie siły idą na utrzymanie fajności."}},
+ {id:"pohuy",sec:"vibe",emoji:"🤷",p:.2,text:{uk:"Двічі похуй, тричі поїбать",pl:"Dwa razy wisi mi to, trzy razy mam gdzieś"}},
+ {id:"tmrw",sec:"vibe",emoji:"🎉",p:.2,text:{uk:"Нарешті завтра вихідний",pl:"W końcu jutro wolne"}},
+ {id:"pigeon",sec:"vibe",emoji:"🕊️",p:.2,text:{uk:"Будь як голуб! Срати на все",pl:"Bądź jak gołąb! Sraj na wszystko"}},
+ {id:"energy",sec:"vibe",emoji:"🔋",p:.2,text:{uk:"Хто сьогодні має енергію жити? Точно не я",pl:"A kto ma dzisiaj energię do życia? Zdecydowanie kurwa nie ja"}},
+ {id:"plan",sec:"vibe",emoji:"📋",p:.15,text:{uk:"Усе йде за планом. Шкода, що не за моїм",pl:"Wszystko idzie zgodnie z planem. Szkoda, kurwa, że nie moim"}},
+ {id:"mood",sec:"vibe",emoji:"🌴",p:.15,text:{uk:"Гарний настрій на роботі тривав недовго",pl:"Dobre nastawienie do pracy? Kurwa, szybko mi przeszło"}},
+ {id:"gym",sec:"after",emoji:"🏋️",p:.3,text:{uk:"На спорті! Спортзал відвідано",pl:"Na siłowni! Trening zaliczony"}},
+ {id:"sofa",sec:"after",emoji:"🛋️",p:.3,text:{uk:"Заслужений диван",pl:"Zasłużona kanapa"}},
+ {id:"donor",sec:"after",emoji:"🩸",p:.08,text:{uk:"Почесний донор крові",pl:"Honorowy dawca krwi"}}
+];
+var ACH=[
+ {id:"first",emoji:"👣",t:7},{id:"w7",emoji:"🔥",t:7},{id:"m30",emoji:"🏅",t:30},{id:"f50",emoji:"💯",t:50},
+ {id:"full",emoji:"⭐",t:4},{id:"silver",emoji:"🥈",t:25},{id:"lead",emoji:"👑",t:1},{id:"bingo",emoji:"🎉",t:1}
+];
+ACH[0].t=1;
+
+/* ---------- переклади ---------- */
+var T={
+ nav_dash:{uk:"Кабінет",pl:"Panel"},nav_top:{uk:"Топ",pl:"Top"},nav_feed:{uk:"Стрічка",pl:"Aktualności"},nav_stats:{uk:"Статистика",pl:"Statystyki"},nav_bingo:{uk:"Бінго",pl:"Bingo"},
+ brandSub:{uk:"для своїх",pl:"dla swoich"},
+ foot:{uk:"Спільний простір команди. Дані синхронізуються між усіма учасниками.",pl:"Wspólna przestrzeń zespołu. Dane synchronizują się między wszystkimi uczestnikami."},
+ reset:{uk:"Скинути демо",pl:"Zresetuj demo"},resetSure:{uk:"Точно скинути?",pl:"Na pewno zresetować?"},resetDone:{uk:"Демо-дані повернуто",pl:"Przywrócono dane demo"},
+ who:{uk:"Демо: хто відмічає",pl:"Demo: kto zaznacza"},whoAria:{uk:"Від імені кого діяти",pl:"W czyim imieniu działać"},
+ thDark:{uk:"Темна тема",pl:"Ciemny motyw"},thLight:{uk:"Світла тема",pl:"Jasny motyw"},thAuto:{uk:"Автоматично за системою",pl:"Automatycznie wg systemu"},
+ greet0:{uk:"Доброї ночі,",pl:"Dobranoc,"},greet1:{uk:"Доброго ранку,",pl:"Dzień dobry,"},greet2:{uk:"Доброго дня,",pl:"Miłego dnia,"},greet3:{uk:"Доброго вечора,",pl:"Dobry wieczór,"},
+ slogan:{uk:"Пережили зміну, переживемо все.",pl:"Przeżyliśmy zmianę, przeżyjemy wszystko."},
+ chipStreak:{uk:"Серія {n} {d}",pl:"Seria {n} {d}"},chipToday:{uk:"Сьогодні зроблено {a} з {b}",pl:"Dziś zrobione {a} z {b}"},chipTotal:{uk:"Усього {n}",pl:"Razem {n}"},
+ noAwards:{uk:"Нагород ще немає",pl:"Brak nagród"},sparkAria:{uk:"Відмітки за 14 днів",pl:"Znaczniki z 14 dni"},
+ sec_obey:{uk:"Слухняний персонал",pl:"Posłuszny personel"},
+ sec_month:{uk:"Зірка місяця",pl:"Gwiazda miesiąca"},
+ sec_vibe:{uk:"Вайб дня",pl:"Vibe dnia"},
+ sec_after:{uk:"Життя це не тільки робота",pl:"Życie to nie tylko praca"},
+ streakNone:{uk:"серії немає",pl:"brak serii"},streakN:{uk:"серія {n} {d}",pl:"seria {n} {d}"},totalN:{uk:"всього {n}",pl:"razem {n}"},
+ lv_bronze:{uk:"Бронза",pl:"Brąz"},lv_silver:{uk:"Срібло",pl:"Srebro"},lv_gold:{uk:"Золото",pl:"Złoto"},
+ addAct:{uk:"+ Додати дію",pl:"+ Dodaj akcję"},actName:{uk:"Що сталося?",pl:"Co się stało?"},add:{uk:"Додати",pl:"Dodaj"},cancel:{uk:"Скасувати",pl:"Anuluj"},sure:{uk:"Точно?",pl:"Na pewno?"},
+ emojiAria:{uk:"Емодзі",pl:"Emoji"},delAria:{uk:"Прибрати дію",pl:"Usuń akcję"},
+ tRem:{uk:"Відмітку прибрано",pl:"Znacznik usunięty"},tSaved:{uk:"Записано, так тримати!",pl:"Zapisane, brawo!"},tLevel:{uk:"Новий рівень: {l}",pl:"Nowy poziom: {l}"},tActAdd:{uk:"Дію додано",pl:"Akcję dodano"},tActDel:{uk:"Дію прибрано",pl:"Akcję usunięto"},
+ topWeek:{uk:"Топ тижня",pl:"Top tygodnia"},byScore:{uk:"за балами",pl:"wg punktów"},fullTop:{uk:"Повний топ →",pl:"Pełny top →"},you:{uk:"ти",pl:"ty"},
+ statsT:{uk:"Загальна статистика",pl:"Statystyki ogólne"},weekAll:{uk:"разом за тиждень: {n}",pl:"razem w tygodniu: {n}"},todayWord:{uk:"сьогодні",pl:"dzisiaj"},
+ marked:{uk:"дій відмічено",pl:"akcji zaznaczono"},ringAria:{uk:"Дій сьогодні: {a} з {b}",pl:"Akcji dziś: {a} z {b}"},streakDays:{uk:"{d} серії",pl:"{d} serii"},
+ achT:{uk:"Досягнення",pl:"Osiągnięcia"},of8:{uk:"{a} з 8",pl:"{a} z 8"},
+ ac_first:{uk:"Перший крок",pl:"Pierwszy krok"},ac_first_d:{uk:"Зроби першу відмітку",pl:"Zrób pierwszy znacznik"},
+ ac_w7:{uk:"Тиждень у строю",pl:"Tydzień w szeregu"},ac_w7_d:{uk:"Відмічайся 7 днів поспіль",pl:"Zaznaczaj 7 dni z rzędu"},
+ ac_m30:{uk:"Місяць без втеч",pl:"Miesiąc bez ucieczek"},ac_m30_d:{uk:"30 днів поспіль",pl:"30 dni z rzędu"},
+ ac_f50:{uk:"Півсотні",pl:"Pół setki"},ac_f50_d:{uk:"50 відміток загалом",pl:"50 znaczników łącznie"},
+ ac_full:{uk:"Повний день",pl:"Pełny dzień"},ac_full_d:{uk:"Закрий усі чотири розділи за день",pl:"Zamknij wszystkie cztery sekcje w jeden dzień"},
+ ac_silver:{uk:"Срібна звичка",pl:"Srebrny nawyk"},ac_silver_d:{uk:"Одну дію відмічено 25 разів",pl:"Jedną akcję zaznaczono 25 razy"},
+ ac_lead:{uk:"На вершині тижня",pl:"Na szczycie tygodnia"},ac_lead_d:{uk:"Очоль топ тижня",pl:"Zostań na szczycie topu tygodnia"},
+ ac_bingo:{uk:"Бінго!",pl:"Bingo!"},ac_bingo_d:{uk:"Закрий усю картку бінго",pl:"Zamknij całą kartę bingo"},
+ feedEmpty:{uk:"Тут з'являтимуться відмітки друзів. Відміть дію на вкладці «Кабінет».",pl:"Tu pojawią się znaczniki znajomych. Zaznacz akcję w zakładce „Panel”."},
+ bingoPost:{uk:"БІНГО! Картку закрито повністю",pl:"BINGO! Karta zamknięta w całości"},
+ ago_now:{uk:"щойно",pl:"przed chwilą"},ago_m:{uk:"{n} хв тому",pl:"{n} min temu"},ago_h:{uk:"{n} год тому",pl:"{n} godz. temu"},ago_y:{uk:"вчора, {t}",pl:"wczoraj, {t}"},ago_d:{uk:"{n} дн. тому",pl:"{n} dni temu"},
+ eyebrow:{uk:"Комплексний рейтинг",pl:"Ranking łączony"},topTitle:{uk:"Топ друзів",pl:"Top znajomych"},
+ p_today:{uk:"Сьогодні",pl:"Dzisiaj"},p_week:{uk:"Цей тиждень",pl:"Ten tydzień"},p_last:{uk:"Минулий тиждень",pl:"Zeszły tydzień"},p_month:{uk:"Місяць",pl:"Miesiąc"},
+ formulaBtn:{uk:"Формула балів",pl:"Wzór punktów"},formulaNote:{uk:"Бали за відмітку залежать від розділу:",pl:"Punkty za znacznik zależą od sekcji:"},
+ topPeople:{uk:"Рейтинг друзів",pl:"Ranking znajomych"},topSecs:{uk:"Лідери розділів",pl:"Liderzy sekcji"},
+ rankNote:{uk:"Рейтинг оновлюється одразу після відмітки",pl:"Ranking odświeża się zaraz po znaczniku"},unit:{uk:"б",pl:"pkt"},noLeader:{uk:"Поки ніхто",pl:"Na razie nikt"},
+ rowSub:{uk:"Серія {s} · усього {t}",pl:"Seria {s} · razem {t}"},
+ heatT:{uk:"Табель за 14 тижнів",pl:"Kalendarz z 14 tygodni"},heatS:{uk:"рядки: пн–нд",pl:"wiersze: pn–nd"},heatAria:{uk:"Календар активності за 14 тижнів",pl:"Kalendarz aktywności z 14 tygodni"},less:{uk:"менше",pl:"mniej"},more:{uk:"більше",pl:"więcej"},
+ whoLeads:{uk:"Хто лідирує",pl:"Kto prowadzi"},actionAria:{uk:"Дія",pl:"Akcja"},periodAria:{uk:"Період",pl:"Okres"},p_all:{uk:"Весь час",pl:"Cały czas"},
+ titlesT:{uk:"Титули тижня",pl:"Tytuły tygodnia"},nobodyYet:{uk:"Цього тижня ще ніхто нічого не відмітив.",pl:"W tym tygodniu nikt jeszcze niczego nie zaznaczył."},
+ deck:{uk:"Колода",pl:"Talia"},filled:{uk:"Відмічено: {n} / 25",pl:"Zaznaczono: {n} / 25"},freeInfo:{uk:"FREE враховано",pl:"FREE wliczone"},inPool:{uk:"у пулі {n} {w}",pl:"w puli {n} {w}"},
+ newCard:{uk:"Нова картка",pl:"Nowa karta"},tNewCard:{uk:"Нова картка",pl:"Nowa karta"},phPh:{uk:"Додай свою фразу для бінго",pl:"Dodaj własną frazę do bingo"},phAria:{uk:"Нова фраза для бінго",pl:"Nowa fraza do bingo"},
+ win:{uk:"БІНГО! Ви виграли",pl:"BINGO! Wygrywacie"},winSub:{uk:"Усі клітинки закриті",pl:"Wszystkie pola zamknięte"},
+ bnote:{uk:"Виграш лише тоді, коли відмічено всі 25 клітинок. FREE відмічається автоматично. Нова картка збирається з випадкових фраз усього пулу.",pl:"Wygrana tylko po zaznaczeniu wszystkich 25 pól. FREE zaznacza się automatycznie. Nowa karta składa się z losowych fraz z całej puli."},
+ tPhExists:{uk:"Така фраза вже є",pl:"Taka fraza już jest"},tPhAdded:{uk:"Додано. З'явиться на нових картках",pl:"Dodano. Pojawi się na nowych kartach"},
+ tWin:{uk:"БІНГО! Ви виграли",pl:"BINGO! Wygrywacie"},
+ authLogout:{uk:"Вийти",pl:"Wyloguj"},
+ authDeleteUsed:{uk:"Цю дію вже відмічали. Видалення заборонене, щоб не стерти історію інших учасників.",pl:"Ta akcja była już używana. Usuwanie jest zablokowane, aby nie skasować historii innych osób."},
+ authError:{uk:"Не вдалося виконати дію. Перевір з’єднання та спробуй ще раз.",pl:"Nie udało się wykonać operacji. Sprawdź połączenie i spróbuj ponownie."}
+};
+var P={
+ day:{uk:["день","дні","днів"],pl:["dzień","dni","dni"]},
+ mark:{uk:["відмітка","відмітки","відміток"],pl:["znacznik","znaczniki","znaczników"]},
+ phrase:{uk:["фраза","фрази","фраз"],pl:["fraza","frazy","fraz"]}
+};
+var lang="uk";
+function t(k,v){var e=T[k],s=e?(e[lang]||e.uk):k,x;if(v)for(x in v)s=s.split("{"+x+"}").join(v[x]);return s}
+function pw(k,n){
+  var f=P[k][lang],a=n%10,b=n%100;
+  if(lang==="pl")return n===1?f[0]:(a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]);
+  return a===1&&b!==11?f[0]:(a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]);
+}
+function uname(u){return u.n[lang]}
+function atext(a){return typeof a.text==="string"?a.text:(a.text[lang]||a.text.uk)}
+function loc(){return lang==="pl"?"pl-PL":"uk-UA"}
+
+/* ---------- утиліти ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]})}
+function sod(x){var d=new Date(x);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()}
+function addDays(x,n){var d=new Date(x);d.setDate(d.getDate()+n);return d.getTime()}
+function dk(x){var d=new Date(x);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()}
+function weekStart(x){var s=sod(x),wd=(new Date(s).getDay()+6)%7;return addDays(s,-wd)}
+function monthStart(x){var d=new Date(x);return new Date(d.getFullYear(),d.getMonth(),1).getTime()}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var q=Math.imul(seed^seed>>>15,1|seed);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function hh(x){var d=new Date(x);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function ago(x){
+  var now=Date.now(),s=Math.floor((now-x)/1000);
+  if(s<60)return t("ago_now");
+  if(s<3600)return t("ago_m",{n:Math.floor(s/60)});
+  if(dk(x)===dk(now))return t("ago_h",{n:Math.floor(s/3600)});
+  if(dk(x)===dk(addDays(now,-1)))return t("ago_y",{t:hh(x)});
+  return t("ago_d",{n:Math.round((sod(now)-sod(x))/DAY)});
+}
+function user(id){for(var i=0;i<USERS.length;i++)if(USERS[i].id===id)return USERS[i];return {id:id,n:{uk:"Учасник",pl:"Uczestnik"},hue:210,k:1}}
+function avatar(u,cls){return "<span class=\"av "+(cls||"")+"\" style=\"background:linear-gradient(135deg,hsl("+u.hue+" 72% 56%),hsl("+(u.hue+45)+" 72% 42%))\" aria-hidden=\"true\">"+esc(uname(u).slice(0,1))+"</span>"}
+function ico(n,s){return "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\""+(s||20)+"\" height=\""+(s||20)+"\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"+ICONS[n]+"</svg>"}
+var ICONS={
+ home:"<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>",
+ trophy:"<path d=\"M8 4h8v4a4 4 0 0 1-8 0z\"/><path d=\"M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 12v4M9 20h6M10 16h4\"/>",
+ feed:"<path d=\"M4 5h16v11H9l-5 4z\"/>",
+ chart:"<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>",
+ grid:"<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16\"/>",
+ shield:"<path d=\"M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z\"/><path d=\"m9 12 2 2 4-4\"/>",
+ award:"<circle cx=\"12\" cy=\"9\" r=\"5\"/><path d=\"m8.5 13.5-1.5 7 5-3 5 3-1.5-7\"/>",
+ smile:"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14.2c.8 1.2 2 1.8 3.5 1.8s2.7-.6 3.5-1.8\"/><path d=\"M9 9.5h.01M15 9.5h.01\"/>",
+ moon:"<path d=\"M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z\"/>",
+ check:"<path d=\"m5 12.5 4.5 4.5L19 7.5\"/>",
+ sun:"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4\"/>",
+ auto:"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4v16\"/><path d=\"M12 4a8 8 0 0 1 0 16z\" fill=\"currentColor\"/>",
+ chev:"<path d=\"m9 6 6 6-6 6\"/>"
+};
+var TABS=[["dash","nav_dash","home"],["top","nav_top","trophy"],["feed","nav_feed","feed"],["stats","nav_stats","chart"],["bingo","nav_bingo","grid"]];
+
+/* ---------- налаштування вигляду ---------- */
+var prefs={theme:"auto",lang:"uk"};
+(function(){try{var r=JSON.parse(localStorage.getItem(PKEY)||"null");if(r){if(["auto","dark","light"].indexOf(r.theme)>-1)prefs.theme=r.theme;if(r.lang==="pl"||r.lang==="uk")prefs.lang=r.lang}}catch(e){}})();
+function savePrefs(){try{localStorage.setItem(PKEY,JSON.stringify(prefs))}catch(e){}}
+function applyPrefs(){
+  lang=prefs.lang;var el=document.documentElement;
+  el.lang=lang;
+  if(prefs.theme==="auto")el.removeAttribute("data-theme");else el.setAttribute("data-theme",prefs.theme);
+}
+function isLight(){
+  var a=document.documentElement.getAttribute("data-theme");
+  if(a==="light")return true;if(a==="dark")return false;
+  return !!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches);
+}
+
+/* ---------- стан ---------- */
+var S={v:5,actor:null,actions:[],checkins:[],reactions:{},bingo:{extra:[],cards:{}},wins:{}},
+ui={tab:"dash",lbAction:null,lbPeriod:"week",tp:"week",formula:false,resetArm:false,addSec:null,delArm:null},toastTimer=0;
+function save(){}
+function seed(){
+  var r=rng(20261206),now=Date.now(),nowH=new Date(now).getHours(),n=0,cs=[];
+  for(var d=70;d>=0;d--){
+    var day=addDays(sod(now),-d);
+    USERS.forEach(function(u){
+      if(u.id==="me"&&d===0)return;
+      DEF.forEach(function(a){
+        if(r()<a.p*u.k){
+          var h=7+Math.floor(r()*15);
+          if(d===0)h=Math.min(h,Math.max(0,nowH-1));
+          var tm=day+h*36e5+Math.floor(r()*36e5);
+          if(tm<=now)cs.push({id:"s"+(n++),u:u.id,a:a.id,t:tm});
+        }
+      });
+    });
+  }
+  cs.sort(function(a,b){return b.t-a.t});
+  var rx={};
+  cs.slice(0,16).forEach(function(c){
+    USERS.forEach(function(u){
+      if(u.id!==c.u&&r()<.4){var e=REACTS[Math.floor(r()*4)];rx[c.id]=rx[c.id]||{};(rx[c.id][e]=rx[c.id][e]||[]).push(u.id)}
+    });
+  });
+  return {v:4,actor:"me",actions:DEF.map(function(a){return {id:a.id,sec:a.sec,emoji:a.emoji,text:a.text}}),checkins:cs,reactions:rx,bingo:{extra:[],cards:{}},wins:{olya:1}};
+}
+
+/* ---------- рахунки ---------- */
+function actionById(id){for(var i=0;i<S.actions.length;i++)if(S.actions[i].id===id)return S.actions[i];return null}
+function valid(){return S.checkins.filter(function(c){return c.a!=="__bingo"&&actionById(c.a)})}
+function countFor(u,a,from){return valid().filter(function(c){return c.u===u&&c.a===a&&c.t>=from}).length}
+function dayIdx(x){return Math.round(sod(x)/DAY)}
+function streak(u,a){
+  var set={};S.checkins.forEach(function(c){if(c.u===u&&(a?c.a===a:c.a!=="__bingo"&&actionById(c.a)))set[dk(c.t)]=1});
+  var cur=sod(Date.now());if(!set[dk(cur)])cur=addDays(cur,-1);
+  var n=0;while(set[dk(cur)]){n++;cur=addDays(cur,-1)}return n;
+}
+function maxStreak(u){
+  var days=[],seen={};
+  valid().forEach(function(c){if(c.u===u){var i=dayIdx(c.t);if(!seen[i]){seen[i]=1;days.push(i)}}});
+  days.sort(function(a,b){return a-b});
+  var best=0,run=0;days.forEach(function(d,i){run=i>0&&d===days[i-1]+1?run+1:1;if(run>best)best=run});return best;
+}
+function lvl(n){return n>=100?{k:"gold",t:t("lv_gold")}:n>=25?{k:"silver",t:t("lv_silver")}:n>=5?{k:"bronze",t:t("lv_bronze")}:{k:"none",t:""}}
+function secW(id){for(var i=0;i<SECS.length;i++)if(SECS[i].id===id)return SECS[i].w;return 1}
+function range(p){
+  var now=Date.now(),ws=weekStart(now);
+  if(p==="today")return [sod(now),sod(now)+DAY];
+  if(p==="last")return [addDays(ws,-7),ws];
+  if(p==="month")return [monthStart(now),Infinity];
+  return [ws,Infinity];
+}
+function score(uid,p,sec){
+  var r=range(p),sum=0;
+  valid().forEach(function(c){
+    if(c.u!==uid||c.t<r[0]||c.t>=r[1])return;
+    var a=actionById(c.a);if(sec&&a.sec!==sec)return;
+    sum+=secW(a.sec);
+  });
+  return sum;
+}
+function fmt(n){return n.toFixed(1).replace(".",",")}
+function ranking(p,sec){
+  return USERS.map(function(u){return {u:u,n:score(u.id,p,sec)}}).sort(function(a,b){return b.n-a.n});
+}
+function achievements(uid){
+  var v=valid().filter(function(c){return c.u===uid}),total=v.length,ms=maxStreak(uid),byA={},cov={},bestCov=0,maxAct=0;
+  v.forEach(function(c){
+    byA[c.a]=(byA[c.a]||0)+1;
+    var a=actionById(c.a),k=dk(c.t);cov[k]=cov[k]||{};cov[k][a.sec]=1;
+  });
+  Object.keys(byA).forEach(function(k){if(byA[k]>maxAct)maxAct=byA[k]});
+  Object.keys(cov).forEach(function(k){var n=Object.keys(cov[k]).length;if(n>bestCov)bestCov=n});
+  var top=ranking("week"),lead=top[0].u.id===uid&&top[0].n>0?1:0,wins=(S.wins&&S.wins[uid])||0;
+  var cur={first:total,w7:ms,m30:ms,f50:total,full:bestCov,silver:maxAct,lead:lead,bingo:wins};
+  return ACH.map(function(a){return {id:a.id,emoji:a.emoji,name:t("ac_"+a.id),desc:t("ac_"+a.id+"_d"),cur:cur[a.id],target:a.t,done:cur[a.id]>=a.t}});
+}
+function nid(){return "c"+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36)}
+function toast(msg){
+  var el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show")},2200);
+}
+
+/* ---------- кабінет ---------- */
+function smooth(pts){
+  var d="M"+pts[0][0]+" "+pts[0][1];
+  for(var i=0;i<pts.length-1;i++){
+    var p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=" C"+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+" "+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+","+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+" "+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+","+p2[0]+" "+p2[1];
+  }
+  return d;
+}
+function greetKey(h){return h<5?"greet0":h<12?"greet1":h<18?"greet2":"greet3"}
+function heroCard(me,now){
+  var u=user(me),v=valid().filter(function(c){return c.u===me}),today=dk(now),i;
+  var counts=[];for(i=13;i>=0;i--){var k=dk(addDays(now,-i));counts.push(v.filter(function(c){return dk(c.t)===k}).length)}
+  var mx=Math.max(3,Math.max.apply(null,counts)),pts=counts.map(function(c,j){return [20+j*(560/13),96-(c/mx)*70]});
+  var line=smooth(pts),area=line+" L580 110 L20 110 Z";
+  var dots=pts.map(function(p){return "<circle cx=\""+p[0].toFixed(1)+"\" cy=\""+p[1].toFixed(1)+"\" r=\"3.4\" style=\"fill:var(--pink)\"/>"}).join("");
+  var doneToday=S.actions.filter(function(a){return v.some(function(c){return c.a===a.id&&dk(c.t)===today})}).length,st=streak(me,null);
+  var earned=achievements(me).filter(function(a){return a.done}).slice(-3).reverse(),tr="";
+  if(earned.length)earned.forEach(function(a){tr+="<span class=\"badge\" title=\""+esc(a.name)+"\" role=\"img\" aria-label=\""+esc(a.name)+"\">"+a.emoji+"</span>"});
+  else tr="<span class=\"badge off\" aria-hidden=\"true\">🏅</span><span class=\"muted\" style=\"font-size:13px\">"+t("noAwards")+"</span>";
+  return "<section class=\"card hero a-hero\"><div class=\"hero-top\"><div class=\"who-block\">"+avatar(u,"lg")+"<div style=\"min-width:0\"><div class=\"greet\">"+t(greetKey(new Date(now).getHours()))+"</div><h2>"+esc(uname(u))+"!</h2><p class=\"slogan\">"+t("slogan")+"</p></div></div><div class=\"trophies\">"+tr+"</div></div>"+
+   "<div class=\"chips\"><span class=\"chip\">🔥 "+t("chipStreak",{n:"<b>"+st+"</b>",d:pw("day",st)})+"</span><span class=\"chip\">"+t("chipToday",{a:"<b>"+doneToday+"</b>",b:"<b>"+S.actions.length+"</b>"})+"</span><span class=\"chip\">"+t("chipTotal",{n:"<b>"+v.length+"</b>"})+"</span></div>"+
+   "<svg class=\"spark\" viewBox=\"0 0 600 110\" role=\"img\" aria-label=\""+t("sparkAria")+"\"><defs><linearGradient id=\"gLine\" x1=\"0\" x2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"1\" style=\"stop-color:var(--pink)\"/></linearGradient><linearGradient id=\"gArea\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--pink);stop-opacity:.22\"/><stop offset=\"1\" style=\"stop-color:var(--pink);stop-opacity:0\"/></linearGradient></defs><path d=\""+area+"\" fill=\"url(#gArea)\"/><path d=\""+line+"\" fill=\"none\" stroke=\"url(#gLine)\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>"+dots+"</svg></section>";
+}
+function secCard(sec,me,now){
+  var today=dk(now),acts=S.actions.filter(function(a){return a.sec===sec.id}),mine=valid().filter(function(c){return c.u===me});
+  var doneN=acts.filter(function(a){return mine.some(function(c){return c.a===a.id&&dk(c.t)===today})}).length;
+  var h="<section class=\"card a-"+sec.id+"\"><div class=\"card-h\"><div class=\"sec-t\"><span class=\"sec-ico\">"+ico(sec.icon,20)+"</span><div style=\"min-width:0\"><h2>"+t("sec_"+sec.id)+"</h2></div></div><span class=\"sec-prog\">"+doneN+"/"+acts.length+"</span></div><div class=\"rows\">";
+  acts.forEach(function(a){
+    var all=mine.filter(function(c){return c.a===a.id}),done=all.some(function(c){return dk(c.t)===today}),st=streak(me,a.id),L=lvl(all.length);
+    h+="<div class=\"rw\"><button class=\"row"+(done?" done":"")+"\" type=\"button\" data-act=\"tap\" data-id=\""+esc(a.id)+"\" aria-pressed=\""+done+"\"><span class=\"em\" aria-hidden=\"true\">"+esc(a.emoji)+"</span><span><span class=\"tx\">"+esc(atext(a))+"</span><span class=\"meta\">"+(st>0?t("streakN",{n:st,d:pw("day",st)}):t("streakNone"))+" · "+t("totalN",{n:all.length})+(L.k!=="none"?"<span class=\"pill "+L.k+"\">"+L.t+"</span>":"")+"</span></span><span class=\"ck\">"+ico("check",16)+"</span></button>";
+    if(a.custom)h+="<button class=\"xbtn "+(ui.delArm===a.id?"arm":"")+"\" type=\"button\" data-act=\"del\" data-id=\""+esc(a.id)+"\" aria-label=\""+t("delAria")+"\">"+(ui.delArm===a.id?t("sure"):"×")+"</button>";
+    h+="</div>";
+  });
+  h+="</div><div class=\"addrow\">";
+  if(ui.addSec===sec.id)h+="<form class=\"addf\" data-sec=\""+sec.id+"\"><input type=\"text\" id=\"na-emoji\" value=\"⭐\" maxlength=\"4\" autocomplete=\"off\" aria-label=\""+t("emojiAria")+"\"><input type=\"text\" id=\"na-text\" placeholder=\""+esc(t("actName"))+"\" maxlength=\"120\" autocomplete=\"off\" aria-label=\""+esc(t("actName"))+"\" required><div class=\"full\"><button class=\"btn\" type=\"submit\">"+t("add")+"</button><button class=\"btn ghost\" type=\"button\" data-act=\"add-open\" data-id=\"\">"+t("cancel")+"</button></div></form>";
+  else h+="<button class=\"linkbtn\" type=\"button\" data-act=\"add-open\" data-id=\""+sec.id+"\">"+t("addAct")+"</button>";
+  return h+"</div></section>";
+}
+function rowHtml(r,i,tag,p){
+  var u=r.u,sub=t("rowSub",{s:streak(u.id,null),t:valid().filter(function(c){return c.u===u.id}).length});
+  return "<button type=\"button\" class=\"top-row"+(i===0&&r.n>0?" first":"")+(u.id===S.actor?" me":"")+"\" "+tag+"><span class=\"rk\">"+(i+1)+"</span>"+avatar(u,"sq")+"<span class=\"who-t\"><b>"+esc(uname(u))+(u.id===S.actor?" · "+t("you"):"")+"</b><small>"+esc(sub)+"</small></span><span class=\"sc\">"+fmt(r.n)+"<i>"+t("unit")+"</i></span><span class=\"chev\">"+ico("chev",14)+"</span></button>";
+}
+function topCard(){
+  var rows=ranking("week"),h="<section class=\"card a-top\"><div class=\"card-h\"><h2>"+t("topWeek")+"</h2><button class=\"linkbtn\" type=\"button\" data-tab=\"top\">"+t("fullTop")+"</button></div><div class=\"top-list\">";
+  rows.forEach(function(r,i){h+=rowHtml(r,i,"data-tab=\"top\"")});
+  return h+"</div></section>";
+}
+function statsCard(me,now){
+  var v=valid().filter(function(c){return c.u===me}),today=dk(now),ws=weekStart(now);
+  var doneToday=S.actions.filter(function(a){return v.some(function(c){return c.a===a.id&&dk(c.t)===today})}).length;
+  var pct=S.actions.length?doneToday/S.actions.length:0,circ=2*Math.PI*52;
+  var days=[0,0,0,0,0,0,0];v.forEach(function(c){if(c.t>=ws){var i=(new Date(c.t).getDay()+6)%7;days[i]++}});
+  var mx=Math.max(3,Math.max.apply(null,days)),peak=days.indexOf(Math.max.apply(null,days)),todayI=(new Date(now).getDay()+6)%7;
+  var names=lang==="pl"?["Pn","Wt","Śr","Cz","Pt","Sb","Nd"]:["Пн","Вт","Ср","Чт","Пт","Сб","Нд"],wk="";
+  days.forEach(function(n,i){
+    wk+="<div class=\"wk-col"+(i===todayI?" today":"")+"\"><span class=\"wk-chip"+(i===peak&&n>0?"":" hid")+"\">"+n+"</span><div class=\"wk-track\"><div class=\"wk-fill\" style=\"height:"+Math.round(n/mx*100)+"%\"></div></div><small>"+names[i]+"</small></div>";
+  });
+  var all=valid().filter(function(c){return c.t>=ws}).length,st=streak(me,null);
+  return "<section class=\"card a-stats\"><div class=\"card-h\"><h2>"+t("statsT")+"</h2><span class=\"muted\">"+t("weekAll",{n:all})+"</span></div><div class=\"stat-grid\"><div class=\"ring-wrap\"><div class=\"ring\"><svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\""+t("ringAria",{a:doneToday,b:S.actions.length})+"\"><defs><linearGradient id=\"gRing\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"1\" style=\"stop-color:var(--pink)\"/></linearGradient></defs><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" style=\"stroke:var(--ring-bg)\" stroke-width=\"9\"/><circle cx=\"60\" cy=\"60\" r=\"52\" fill=\"none\" stroke=\"url(#gRing)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-dasharray=\""+circ.toFixed(1)+"\" stroke-dashoffset=\""+(circ*(1-pct)).toFixed(1)+"\"/></svg><div class=\"c\"><b>"+Math.round(pct*100)+"<span style=\"font-size:15px;color:var(--muted)\">%</span></b><span>"+t("todayWord")+"</span></div></div><div class=\"figs\"><div class=\"fig\"><b>"+doneToday+" / "+S.actions.length+"</b><span>"+t("marked")+"</span></div><div class=\"fig\"><b>"+st+"</b><span>"+t("streakDays",{d:pw("day",st)})+"</span></div></div></div><div><div class=\"wk\">"+wk+"</div></div></div></section>";
+}
+function achCard(me){
+  var list=achievements(me),h="<section class=\"card a-ach\"><div class=\"card-h\"><h2>"+t("achT")+"</h2><span class=\"muted\">"+t("of8",{a:list.filter(function(a){return a.done}).length})+"</span></div><div class=\"ach-list\">";
+  list.forEach(function(a){
+    h+="<div class=\"ach"+(a.done?" done":"")+"\"><span class=\"badge sm"+(a.done?"":" off")+"\" aria-hidden=\"true\">"+a.emoji+"</span><div style=\"min-width:0\"><b>"+esc(a.name)+"</b><small>"+esc(a.desc)+(a.done?"":" · "+Math.min(a.cur,a.target)+"/"+a.target)+"</small><div class=\"mini\"><i style=\"width:"+Math.round(Math.min(1,a.cur/a.target)*100)+"%\"></i></div></div></div>";
+  });
+  return h+"</div></section>";
+}
+function viewDash(){
+  var me=S.actor,now=Date.now(),h="<div class=\"dash\">"+heroCard(me,now);
+  SECS.forEach(function(s){h+=secCard(s,me,now)});
+  return h+topCard()+statsCard(me,now)+achCard(me)+"</div>";
+}
+
+/* ---------- сторінка «Топ» ---------- */
+function viewTop(){
+  var p=ui.tp,h="<div class=\"col\"><section class=\"card\"><div class=\"top-head\"><div><div class=\"eyebrow\">"+t("eyebrow")+"</div><h2>"+t("topTitle")+"</h2></div><div style=\"display:flex;flex-wrap:wrap;gap:10px\"><div class=\"ptabs\" role=\"group\" aria-label=\""+t("periodAria")+"\">";
+  [["today","p_today"],["week","p_week"],["last","p_last"],["month","p_month"]].forEach(function(x){h+="<button type=\"button\" data-act=\"tp\" data-id=\""+x[0]+"\" aria-pressed=\""+(x[0]===p)+"\">"+t(x[1])+"</button>"});
+  h+="</div><button class=\"fbtn\" type=\"button\" data-act=\"formula\" aria-expanded=\""+ui.formula+"\">"+t("formulaBtn")+" "+(ui.formula?"▴":"▾")+"</button></div></div>";
+  if(ui.formula){
+    h+="<div class=\"formula\"><span class=\"muted\">"+t("formulaNote")+"</span>";
+    SECS.forEach(function(s){h+="<div><span>"+t("sec_"+s.id)+"</span><b>"+fmt(s.w)+" "+t("unit")+"</b></div>"});
+    h+="</div>";
+  }
+  h+="<p class=\"tcount\" style=\"text-align:right;margin-top:10px\">"+t("rankNote")+"</p></section><div class=\"two\" style=\"align-items:start\"><section class=\"card\"><div class=\"card-h\"><div><div class=\"eyebrow\">"+t("eyebrow")+"</div><h2 style=\"margin-top:3px\">"+t("topPeople")+"</h2></div><span class=\"tcount\">1–"+USERS.length+"</span></div><div class=\"top-list\">";
+  ranking(p).forEach(function(r,i){h+=rowHtml(r,i,"tabindex=\"-1\"")});
+  h+="</div></section><section class=\"card\"><div class=\"card-h\"><h2>"+t("topSecs")+"</h2></div><div class=\"top-list\">";
+  SECS.forEach(function(s){
+    var r=ranking(p,s.id)[0],has=r.n>0;
+    h+="<div class=\"lead-row\"><span class=\"sec-ico\">"+ico(s.icon,18)+"</span><div style=\"min-width:0\"><b>"+t("sec_"+s.id)+"</b><small>"+(has?esc(uname(r.u)):t("noLeader"))+"</small></div><span class=\"mono\" style=\"font-weight:700\">"+(has?fmt(r.n)+" "+t("unit"):"–")+"</span></div>";
+  });
+  return h+"</div></section></div></div>";
+}
+
+/* ---------- стрічка ---------- */
+function viewFeed(){
+  var items=S.checkins.filter(function(c){return c.a==="__bingo"||actionById(c.a)}).sort(function(a,b){return b.t-a.t}).slice(0,40);
+  if(!items.length)return "<div class=\"empty\">"+t("feedEmpty")+"</div>";
+  var h="<div class=\"feed\">";
+  items.forEach(function(c){
+    var u=user(c.u),isB=c.a==="__bingo",a=isB?null:actionById(c.a),rx=S.reactions[c.id]||{};
+    var what=isB?"<b>"+t("bingoPost")+"</b>":esc(a.emoji)+" "+esc(atext(a));
+    h+="<article class=\"card post"+(isB?" bingo":"")+"\">"+avatar(u)+"<div style=\"min-width:0\"><div class=\"who-line\"><b>"+esc(uname(u))+"</b><span class=\"muted\">"+esc(ago(c.t))+"</span></div><p class=\"what\">"+what+"</p><div class=\"reacts\">";
+    REACTS.forEach(function(e){
+      var list=rx[e]||[],on=list.indexOf(S.actor)>-1;
+      h+="<button class=\"react"+(on?" on":"")+"\" type=\"button\" data-act=\"react\" data-id=\""+esc(c.id)+"\" data-e=\""+e+"\" aria-pressed=\""+on+"\">"+e+(list.length?"<span>"+list.length+"</span>":"")+"</button>";
+    });
+    h+="</div></div></article>";
+  });
+  return h+"</div>";
+}
+
+/* ---------- статистика ---------- */
+function short(s,n){return s.length>n?s.slice(0,n-1)+"…":s}
+function viewStats(){
+  var me=S.actor,now=Date.now(),ws=weekStart(now),v=valid().filter(function(c){return c.u===me}),map={},i;
+  if(!S.actions.length)return "<div class=\"empty\">"+(lang==="pl"?"Brak skonfigurowanych akcji.":"У таблиці actions поки немає стандартних дій.")+"</div>";
+  v.forEach(function(c){var k=dk(c.t);map[k]=(map[k]||0)+1});
+  var start=addDays(weekStart(now),-13*7),cells="";
+  for(i=0;i<98;i++){
+    var day=addDays(start,i),n=map[dk(day)]||0,fut=day>now,l=n===0?0:n===1?1:n===2?2:n<=4?3:4;
+    cells+="<i class=\""+(fut?"fut":"l"+l)+"\" title=\""+esc(new Date(day).toLocaleDateString(loc(),{day:"numeric",month:"short"})+": "+n)+"\"></i>";
+  }
+  var h="<div class=\"col\"><section class=\"card\"><div class=\"card-h\"><h2>"+t("heatT")+"</h2><span class=\"muted\">"+t("heatS")+"</span></div><div class=\"heat\" role=\"img\" aria-label=\""+t("heatAria")+"\">"+cells+"</div>"+
+   "<div class=\"legend\">"+t("less")+" <i style=\"background:var(--t2)\"></i><i style=\"background:color-mix(in srgb,var(--pink) 30%,transparent)\"></i><i style=\"background:color-mix(in srgb,var(--pink) 52%,transparent)\"></i><i style=\"background:color-mix(in srgb,var(--pink) 76%,transparent)\"></i><i style=\"background:var(--pink)\"></i> "+t("more")+"</div></section><div class=\"two\">";
+  if(!ui.lbAction||!actionById(ui.lbAction))ui.lbAction=S.actions[0].id;
+  var from=ui.lbPeriod==="week"?ws:ui.lbPeriod==="month"?monthStart(now):0;
+  h+="<section class=\"card\"><div class=\"card-h\"><h2>"+t("whoLeads")+"</h2></div><select class=\"sel\" id=\"lb-action\" style=\"width:100%;margin-bottom:10px\" aria-label=\""+t("actionAria")+"\">";
+  S.actions.forEach(function(a){h+="<option value=\""+esc(a.id)+"\""+(a.id===ui.lbAction?" selected":"")+">"+esc(a.emoji)+" "+esc(short(atext(a),44))+"</option>"});
+  h+="</select><div class=\"seg\" role=\"group\" aria-label=\""+t("periodAria")+"\">";
+  [["week","p_week"],["month","p_month"],["all","p_all"]].forEach(function(p){h+="<button class=\"segb\" type=\"button\" data-act=\"lb-period\" data-id=\""+p[0]+"\" aria-pressed=\""+(p[0]===ui.lbPeriod)+"\">"+t(p[1])+"</button>"});
+  var rows=USERS.map(function(u){return {u:u,n:countFor(u.id,ui.lbAction,from)}}).sort(function(a,b){return b.n-a.n}),max=Math.max(1,rows[0].n);
+  h+="</div><div class=\"bars\">";
+  rows.forEach(function(r,j){
+    h+="<div class=\"bar-row"+(j===0&&r.n>0?" lead":"")+"\">"+avatar(r.u,"sm")+"<span>"+esc(uname(r.u))+"</span><div class=\"track\"><i style=\"width:"+Math.round(r.n/max*100)+"%\"></i></div><b class=\"mono\" style=\"text-align:right\">"+r.n+"</b></div>";
+  });
+  h+="</div></section><section class=\"card\"><div class=\"card-h\"><h2>"+t("titlesT")+"</h2></div><div class=\"col\" style=\"gap:12px\">";
+  var any=false;
+  S.actions.forEach(function(a){
+    var cs=USERS.map(function(u){return {u:u,n:countFor(u.id,a.id,ws)}}).sort(function(x,y){return y.n-x.n}),top=cs[0].n;
+    if(top<1)return;any=true;
+    var win=cs.filter(function(c){return c.n===top});
+    h+="<div class=\"title-row\"><span class=\"t-em\" aria-hidden=\"true\">"+esc(a.emoji)+"</span><div style=\"min-width:0\"><b>"+win.map(function(w){return esc(uname(w.u))}).join(" · ")+"</b><small>"+esc(short(atext(a),48))+"</small></div><span class=\"mono\">"+top+" "+pw("day",top)+"</span></div>";
+  });
+  if(!any)h+="<p class=\"muted\">"+t("nobodyYet")+"</p>";
+  return h+"</div></section></div></div>";
+}
+
+/* ---------- бінго ---------- */
+function norm(x){return x.toLowerCase().replace(/[„”"“«»]/g,"").trim()}
+function poolAll(){
+  var seen={},out=[];
+  PL_BINGO.concat(PL_BINGO2,S.bingo.extra||[]).forEach(function(p){var k=norm(p);if(!seen[k]){seen[k]=1;out.push(p)}});
+  return out;
+}
+function newCard(){
+  var ph=shuffle(poolAll()).slice(0,24),card=[],p=0,i;
+  for(i=0;i<25;i++)card.push(i===12?"__free":ph[p++]);
+  return {card:card,marked:card.map(function(c){return c==="__free"}),won:false};
+}
+function viewBingo(){
+  var b=S.bingo.cards[S.actor];
+  if(!b)return "<div class=\"empty\">"+(lang==="pl"?"Ładowanie karty bingo…":"Завантаження картки бінго…")+"</div>";
+  var n=b.marked.filter(Boolean).length,full=n===25,pn=poolAll().length;
+  var h="<div class=\"col\" style=\"max-width:720px\"><section class=\"card\"><div class=\"bingo-head\"><div class=\"status\">"+t("filled",{n:"<b>"+n+"</b>"})+" · "+t("freeInfo")+" · "+t("inPool",{n:pn,w:pw("phrase",pn)})+"</div><button class=\"btn ghost\" type=\"button\" data-act=\"bingo-new\">"+t("newCard")+"</button></div><div class=\"prog\"><i style=\"width:"+Math.round(n/25*100)+"%\"></i></div></section>";
+  if(full)h+="<div class=\"shout\" role=\"status\">"+t("win")+"<small>"+t("winSub")+"</small></div>";
+  h+="<div class=\"grid5\">";
+  b.card.forEach(function(c,i){
+    var free=c==="__free";
+    h+="<button type=\"button\" class=\"cell"+(free?" free":"")+(b.marked[i]?" on":"")+"\" data-act=\"bingo-mark\" data-i=\""+i+"\" lang=\"pl\" aria-pressed=\""+b.marked[i]+"\""+(free?" disabled":"")+">"+(free?"FREE":esc(c))+"</button>";
+  });
+  return h+"</div><form id=\"suggest-form\" class=\"suggest\"><input type=\"text\" id=\"bg-new\" placeholder=\""+esc(t("phPh"))+"\" maxlength=\"100\" autocomplete=\"off\" aria-label=\""+esc(t("phAria"))+"\" required><button class=\"btn\" type=\"submit\">"+t("add")+"</button></form><p class=\"note\">"+t("bnote")+"</p></div>";
+}
+
+/* ---------- Supabase: авторизація та спільні дані ---------- */
+function showLoading(message){
+  var el=document.getElementById("auth-layer");
+  el.classList.remove("hidden");
+  el.innerHTML="<div class=\"auth-panel\"><div class=\"auth-brand\">Пережили зміну</div><p>"+esc(message||"Підключення до спільного простору…")+"</p><div class=\"auth-spinner\"></div></div>";
+}
+function showAuth(mode,message){
+  authMode=mode||"login";
+  var el=document.getElementById("auth-layer");
+  var isReg=authMode==="signup";
+  el.classList.remove("hidden");
+  el.innerHTML="<div class=\"auth-panel\">"+
+    "<div class=\"auth-brand\">Пережили зміну</div>"+
+    "<p class=\"auth-sub\">"+(isReg?"Створи обліковий запис для команди":"Увійди до спільного простору")+"</p>"+
+    (message?"<div class=\"auth-message\">"+esc(message)+"</div>":"")+
+    "<form id=\"auth-form\">"+
+    (isReg?"<label>Ім’я українською<input name=\"name_uk\" type=\"text\" maxlength=\"60\" autocomplete=\"name\" required placeholder=\"Наприклад, Владислава\"></label><label>Ім’я польською<input name=\"name_pl\" type=\"text\" maxlength=\"60\" required placeholder=\"Np. Władysława\"></label>":"")+
+    "<label>Електронна пошта<input name=\"email\" type=\"email\" autocomplete=\"email\" required placeholder=\"name@example.com\"></label>"+
+    "<label>Пароль<input name=\"password\" type=\"password\" minlength=\"6\" autocomplete=\""+(isReg?"new-password":"current-password")+"\" required placeholder=\"Мінімум 6 символів\"></label>"+
+    "<button class=\"btn auth-submit\" type=\"submit\">"+(isReg?"Створити акаунт":"Увійти")+"</button></form>"+
+    "<button class=\"auth-switch\" type=\"button\" data-auth-mode=\""+(isReg?"login":"signup")+"\">"+(isReg?"Уже маєш акаунт? Увійти":"Ще немає акаунта? Зареєструватися")+"</button>"+
+    "<p class=\"auth-note\">Після реєстрації може знадобитися підтвердження електронної пошти.</p></div>";
+}
+function hideAuth(){document.getElementById("auth-layer").classList.add("hidden")}
+async function submitAuth(form){
+  var fd=new FormData(form),email=String(fd.get("email")||"").trim(),password=String(fd.get("password")||"");
+  var button=form.querySelector("button[type=submit]");button.disabled=true;button.textContent="Зачекай…";
+  if(authMode==="signup"){
+    var nameUk=String(fd.get("name_uk")||"").trim(),namePl=String(fd.get("name_pl")||"").trim();
+    if(!nameUk||!namePl)throw new Error("Заповни обидва варіанти імені.");
+    var hue=Math.floor(Math.random()*360);
+    var result=await sb.auth.signUp({email:email,password:password,options:{data:{name_uk:nameUk,name_pl:namePl,avatar_hue:hue}}});
+    if(result.error)throw result.error;
+    if(!result.data.session){
+      showAuth("login","Реєстрацію створено. Перевір пошту та підтвердь адресу, потім увійди.");
+      return;
+    }
+  }else{
+    var result2=await sb.auth.signInWithPassword({email:email,password:password});
+    if(result2.error)throw result2.error;
+    await activateSession(result2.data.session);
+  }
+}
+async function activateSession(session){
+  if(!session||!session.user)return;
+  var uid=session.user.id;
+  if(loadingUserId===uid)return;
+  if(currentUser&&currentUser.id===uid&&currentProfile){hideAuth();render();return;}
+  loadingUserId=uid;currentUser=session.user;
+  cloudLoading=true;showLoading("Завантажую профіль і спільні дані…");
+  try{
+    await loadCloudData();
+    cloudLoading=false;hideAuth();render();
+  }catch(err){
+    cloudLoading=false;console.error(err);
+    showAuth("login","Не вдалося завантажити дані: "+((err&&err.message)||"невідома помилка"));
+  }finally{loadingUserId=null;}
+}
+async function loadCloudData(){
+  var uid=currentUser.id;
+  var results=await Promise.all([
+    sb.from("profiles").select("id,name_uk,name_pl,avatar_hue"),
+    sb.from("actions").select("id,section,emoji,text_uk,text_pl,created_by,sort_order").order("sort_order",{ascending:true}),
+    sb.from("checkins").select("id,user_id,action_id,kind,created_at").order("created_at",{ascending:false}),
+    sb.from("reactions").select("checkin_id,user_id,emoji"),
+    sb.from("bingo_phrases").select("phrase")
+  ]);
+  results.forEach(function(r){if(r.error)throw r.error});
+  var profiles=results[0].data||[],rows=results[1].data||[];
+  var mine=profiles.filter(function(p){return p.id===uid})[0];
+  if(!mine)throw new Error("Профіль не знайдено. Перевір, чи створився профіль після реєстрації.");
+  currentProfile=mine;
+  USERS=profiles.map(function(p){return {id:p.id,n:{uk:p.name_uk||"Учасник",pl:p.name_pl||p.name_uk||"Uczestnik"},hue:Number(p.avatar_hue)||210,k:1}});
+  var defs={};DEF.forEach(function(a){defs[a.id]=a});
+  S.actions=rows.map(function(r){
+    var d=defs[r.id];
+    return {id:r.id,sec:r.section,emoji:r.emoji,text:d?d.text:{uk:r.text_uk||"",pl:r.text_pl||r.text_uk||""},custom:!!r.created_by};
+  });
+  S.actions.sort(function(a,b){
+    var ai=rows.findIndex(function(r){return r.id===a.id}),bi=rows.findIndex(function(r){return r.id===b.id});
+    return ai-bi;
+  });
+  S.checkins=(results[2].data||[]).map(function(c){return {id:c.id,u:c.user_id,a:c.kind==="bingo"?"__bingo":c.action_id,t:new Date(c.created_at).getTime()}});
+  S.reactions={};
+  (results[3].data||[]).forEach(function(r){
+    S.reactions[r.checkin_id]=S.reactions[r.checkin_id]||{};
+    S.reactions[r.checkin_id][r.emoji]=S.reactions[r.checkin_id][r.emoji]||[];
+    S.reactions[r.checkin_id][r.emoji].push(r.user_id);
+  });
+  S.bingo={extra:(results[4].data||[]).map(function(p){return p.phrase}),cards:{}};
+  S.wins={};S.checkins.forEach(function(c){if(c.a==="__bingo")S.wins[c.u]=(S.wins[c.u]||0)+1});
+  var cardRes=await sb.from("bingo_cards").select("card,marked,won_at").eq("user_id",uid).maybeSingle();
+  if(cardRes.error)throw cardRes.error;
+  if(cardRes.data){
+    var card=cardRes.data;
+    S.bingo.cards[uid]={card:card.card||[],marked:card.marked||[],won:!!card.won_at};
+  }else{
+    var fresh=newCard();S.bingo.cards[uid]=fresh;
+    var created=await sb.from("bingo_cards").insert({user_id:uid,card:fresh.card,marked:fresh.marked,won_at:null});
+    if(created.error)throw created.error;
+  }
+  S.actor=uid;ui.delArm=null;ui.addSec=null;
+  if(!ui.lbAction&&S.actions.length)ui.lbAction=S.actions[0].id;
+}
+function initAuth(){
+  sb.auth.onAuthStateChange(function(event,session){
+    Promise.resolve().then(function(){
+      if(session&&session.user){
+        if(!currentUser||currentUser.id!==session.user.id||!currentProfile)activateSession(session);
+      }else{
+        currentUser=null;currentProfile=null;loadingUserId=null;USERS=[];S={v:5,actor:null,actions:[],checkins:[],reactions:{},bingo:{extra:[],cards:{}},wins:{}};
+        showAuth("login");
+      }
+    });
+  });
+  sb.auth.getSession().then(function(result){
+    if(result.error)throw result.error;
+    if(result.data.session)activateSession(result.data.session);else showAuth("login");
+  }).catch(function(err){showAuth("login",(err&&err.message)||"Не вдалося підключитися до Supabase.")});
+}
+document.addEventListener("click",function(ev){
+  var switcher=ev.target.closest("[data-auth-mode]");
+  if(switcher){showAuth(switcher.getAttribute("data-auth-mode"));return}
+});
+
+/* ---------- рендер ---------- */
+function navHtml(){
+  return TABS.map(function(x){return "<button class=\"nav-btn\" type=\"button\" data-tab=\""+x[0]+"\""+(ui.tab===x[0]?" aria-current=\"page\"":"")+">"+ico(x[2],20)+"<span>"+t(x[1])+"</span></button>"}).join("");
+}
+function ctrlsHtml(){
+  var th=[["dark","moon","thDark"],["light","sun","thLight"],["auto","auto","thAuto"]].map(function(x){
+    return "<button type=\"button\" data-act=\"theme\" data-id=\""+x[0]+"\" aria-pressed=\""+(prefs.theme===x[0])+"\" aria-label=\""+t(x[2])+"\" title=\""+t(x[2])+"\">"+ico(x[1],16)+"</button>";
+  }).join("");
+  var lg=[["uk","UA"],["pl","PL"]].map(function(x){return "<button type=\"button\" data-act=\"lang\" data-id=\""+x[0]+"\" aria-pressed=\""+(prefs.lang===x[0])+"\">"+x[1]+"</button>"}).join("");
+  return "<div class=\"sg\" role=\"group\" aria-label=\"Theme\">"+th+"</div><div class=\"sg\" role=\"group\" aria-label=\"Language\">"+lg+"</div><button class=\"btn ghost auth-logout\" type=\"button\" data-act=\"logout\">"+t("authLogout")+"</button>";
+}
+function render(){
+  if(!currentUser||!currentProfile)return;
+  var app=document.getElementById("app");
+  app.innerHTML=ui.tab==="top"?viewTop():ui.tab==="feed"?viewFeed():ui.tab==="stats"?viewStats():ui.tab==="bingo"?viewBingo():viewDash();
+  document.getElementById("bnav").innerHTML=navHtml();
+  var me=user(S.actor);
+  document.getElementById("side").innerHTML="<div class=\"brand\">"+(lang==="pl"?"Przeżyliśmy zmianę":"Пережили зміну")+"<small>"+t("brandSub")+"</small></div>"+navHtml()+"<div class=\"who\">"+avatar(me,"sm")+" <b>"+esc(uname(me))+"</b></div>";
+  document.getElementById("ctrls").innerHTML=ctrlsHtml();
+  var tb=TABS.filter(function(x){return x[0]===ui.tab})[0];document.getElementById("ttl").textContent=t(tb[1]);
+  document.getElementById("footTxt").textContent=t("foot");
+  if(reduce&&W)drawScene(0);
+  document.getElementById("reset").style.display="none";
+}
+function setTab(x){
+  if(!TABS.some(function(y){return y[0]===x}))x="dash";
+  ui.tab=x;try{if(location.hash.slice(1)!==x)location.hash=x}catch(e){}render();window.scrollTo(0,0);
+}
+
+/* ---------- події ---------- */
+async function cloudError(err){
+  console.error(err);
+  toast((err&&err.message)||t("authError"));
+}
+async function toggleAction(actionId,ev){
+  var now=Date.now(),existing=null;
+  S.checkins.forEach(function(c){if(c.u===S.actor&&c.a===actionId&&dk(c.t)===dk(now))existing=c});
+  if(existing){
+    var del=await sb.from("checkins").delete().eq("id",existing.id).eq("user_id",S.actor);
+    if(del.error)throw del.error;
+    S.checkins=S.checkins.filter(function(c){return c.id!==existing.id});
+    toast(t("tRem"));render();return;
+  }
+  var before=lvl(countFor(S.actor,actionId,0)).k;
+  var ins=await sb.from("checkins").insert({user_id:S.actor,action_id:actionId,kind:"action"}).select("id,created_at").single();
+  if(ins.error)throw ins.error;
+  S.checkins.push({id:ins.data.id,u:S.actor,a:actionId,t:new Date(ins.data.created_at).getTime()});
+  var after=lvl(countFor(S.actor,actionId,0));
+  toast(after.k!==before&&after.k!=="none"?t("tLevel",{l:after.t}):t("tSaved"));
+  burst(ev.clientX,ev.clientY);render();
+}
+async function deleteCustomAction(actionId){
+  var count=await sb.from("checkins").select("id",{count:"exact",head:true}).eq("action_id",actionId);
+  if(count.error)throw count.error;
+  if(count.count>0){toast(t("authDeleteUsed"));ui.delArm=null;render();return}
+  var del=await sb.from("actions").delete().eq("id",actionId).eq("created_by",S.actor);
+  if(del.error)throw del.error;
+  S.actions=S.actions.filter(function(x){return x.id!==actionId});
+  ui.delArm=null;render();toast(t("tActDel"));
+}
+async function toggleReaction(checkinId,emoji){
+  var rx=S.reactions[checkinId]=S.reactions[checkinId]||{},list=rx[emoji]=rx[emoji]||[],ix=list.indexOf(S.actor);
+  if(ix>-1){
+    var del=await sb.from("reactions").delete().eq("checkin_id",checkinId).eq("user_id",S.actor).eq("emoji",emoji);
+    if(del.error)throw del.error;list.splice(ix,1);
+  }else{
+    var ins=await sb.from("reactions").insert({checkin_id:checkinId,user_id:S.actor,emoji:emoji});
+    if(ins.error)throw ins.error;list.push(S.actor);
+  }
+  render();
+}
+async function saveBingoCard(card){
+  var row={user_id:S.actor,card:card.card,marked:card.marked,won_at:card.won?new Date().toISOString():null};
+  var res=await sb.from("bingo_cards").upsert(row,{onConflict:"user_id"});
+  if(res.error)throw res.error;
+}
+async function createBingoCard(){
+  var card=newCard();S.bingo.cards[S.actor]=card;
+  await saveBingoCard(card);render();toast(t("tNewCard"));
+}
+async function markBingoCell(index,ev){
+  var card=S.bingo.cards[S.actor];if(!card||card.card[index]==="__free")return;
+  card.marked[index]=!card.marked[index];
+  var wonNow=card.marked.every(Boolean)&&!card.won;
+  if(wonNow)card.won=true;
+  try{
+    await saveBingoCard(card);
+    if(wonNow){
+      var ins=await sb.from("checkins").insert({user_id:S.actor,action_id:null,kind:"bingo"}).select("id,created_at").single();
+      if(ins.error)throw ins.error;
+      S.checkins.push({id:ins.data.id,u:S.actor,a:"__bingo",t:new Date(ins.data.created_at).getTime()});
+      S.wins[S.actor]=(S.wins[S.actor]||0)+1;
+      toast(t("tWin"));burst(ev.clientX,ev.clientY,40);
+    }
+    render();
+  }catch(err){
+    if(wonNow){card.won=false;card.marked[index]=false;try{await saveBingoCard(card)}catch(e){}}
+    throw err;
+  }
+}
+document.addEventListener("click",function(ev){
+  var tab=ev.target.closest("[data-tab]");if(tab){setTab(tab.getAttribute("data-tab"));return}
+  var b=ev.target.closest("[data-act]");if(!b)return;
+  var act=b.getAttribute("data-act"),id=b.getAttribute("data-id");
+  if(act==="theme"){prefs.theme=id;savePrefs();applyPrefs();render()}
+  else if(act==="lang"){prefs.lang=id;savePrefs();applyPrefs();render()}
+  else if(act==="logout"){sb.auth.signOut().then(function(r){if(r.error)throw r.error}).catch(cloudError)}
+  else if(act==="tap"){toggleAction(id,ev).catch(cloudError)}
+  else if(act==="del"){
+    if(ui.delArm!==id){ui.delArm=id;render();return}
+    deleteCustomAction(id).catch(cloudError);
+  }else if(act==="add-open"){ui.addSec=id||null;ui.delArm=null;render()}
+  else if(act==="react"){toggleReaction(id,b.getAttribute("data-e")).catch(cloudError)}
+  else if(act==="lb-period"){ui.lbPeriod=id;render()}
+  else if(act==="tp"){ui.tp=id;render()}
+  else if(act==="formula"){ui.formula=!ui.formula;render()}
+  else if(act==="bingo-new"){createBingoCard().catch(cloudError)}
+  else if(act==="bingo-mark"){markBingoCell(+b.getAttribute("data-i"),ev).catch(cloudError)}
+});
+document.addEventListener("submit",function(ev){
+  var f=ev.target;
+  if(f.id==="auth-form"){
+    ev.preventDefault();submitAuth(f).catch(function(err){showAuth(authMode,(err&&err.message)||t("authError"))});return;
+  }
+  ev.preventDefault();
+  if(f.getAttribute("data-sec")){
+    (async function(){
+      var tx=document.getElementById("na-text").value.trim();if(!tx)return;
+      var em=document.getElementById("na-emoji").value.trim()||"⭐";
+      var action={id:"u"+Date.now().toString(36),section:f.getAttribute("data-sec"),emoji:em,text_uk:tx,text_pl:tx,created_by:S.actor,sort_order:S.actions.length+1};
+      var ins=await sb.from("actions").insert(action).select("id,section,emoji,text_uk,text_pl,created_by,sort_order").single();
+      if(ins.error)throw ins.error;
+      S.actions.push({id:ins.data.id,sec:ins.data.section,emoji:ins.data.emoji,text:{uk:ins.data.text_uk,pl:ins.data.text_pl},custom:true});
+      ui.addSec=null;render();toast(t("tActAdd"));
+    })().catch(cloudError);
+  }else if(f.id==="suggest-form"){
+    (async function(){
+      var ph=document.getElementById("bg-new").value.trim();if(!ph)return;
+      var pool=poolAll().map(norm);
+      if(pool.indexOf(norm(ph))>-1){toast(t("tPhExists"));return}
+      var ins=await sb.from("bingo_phrases").insert({phrase:ph,created_by:S.actor}).select("phrase").single();
+      if(ins.error)throw ins.error;
+      S.bingo.extra.push(ins.data.phrase);render();toast(t("tPhAdded"));
+    })().catch(cloudError);
+  }
+});
+document.addEventListener("change",function(e){
+  if(e.target.id==="lb-action"){ui.lbAction=e.target.value;render()}
+});
+window.addEventListener("hashchange",function(){var x=location.hash.slice(1);if(x&&x!==ui.tab&&TABS.some(function(y){return y[0]===x}))setTab(x)});
+
+/* ---------- новорічний фон ---------- */
+var sc=document.getElementById("scene"),fxc=document.getElementById("fx"),cx=sc.getContext("2d"),fx=fxc.getContext("2d");
+var reduce=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+var fine=!!(window.matchMedia&&window.matchMedia("(pointer: fine)").matches);
+var W=0,H=0,flakes=[],stars=[],trees=[],lastT=0;
+function resize(){
+  var dpr=Math.min(2,window.devicePixelRatio||1);W=window.innerWidth;H=window.innerHeight;
+  [sc,fxc].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)});
+  cx.setTransform(dpr,0,0,dpr,0,0);fx.setTransform(dpr,0,0,dpr,0,0);
+  var nf=Math.max(40,Math.min(140,Math.round(W*H/14000))),r=rng(7),i;
+  flakes=[];for(i=0;i<nf;i++)flakes.push({x:r()*W,y:r()*H,r:.8+r()*2.4,v:18+r()*34,ph:r()*6.28,dr:8+r()*16});
+  stars=[];for(i=0;i<70;i++)stars.push({x:r()*W,y:r()*H*.6,r:.4+r()*1.1,ph:r()*6.28});
+  trees=[];var cnt=Math.max(4,Math.round(W/230));
+  for(i=0;i<cnt;i++)trees.push({x:(i+.3+r()*.4)*W/cnt,h:110+r()*130,w:60+r()*50,ph:r()*6.28});
+  if(reduce)drawScene(0);
+}
+var BULBS=["#ff5fa2","#ff9a52","#4da3ff","#ffd54a","#7be0b0"];
+function drawScene(ts){
+  var light=isLight(),g=cx.createLinearGradient(0,0,0,H),i,j;
+  if(light){g.addColorStop(0,"#eceeff");g.addColorStop(.55,"#fbe6f1");g.addColorStop(1,"#ffe5d0")}
+  else{g.addColorStop(0,"#04060f");g.addColorStop(.5,"#0a1233");g.addColorStop(.82,"#1b1450");g.addColorStop(1,"#40184f")}
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  var rg=cx.createRadialGradient(W*1.05,H*.62,0,W*1.05,H*.62,H*.75);
+  rg.addColorStop(0,light?"rgba(255,138,61,.28)":"rgba(255,122,48,.30)");rg.addColorStop(1,"rgba(255,122,48,0)");cx.fillStyle=rg;cx.fillRect(0,0,W,H);
+  var bg=cx.createRadialGradient(W*.1,H*1.05,0,W*.1,H*1.05,H*.8);
+  bg.addColorStop(0,light?"rgba(255,95,162,.25)":"rgba(255,95,162,.26)");bg.addColorStop(1,"rgba(255,95,162,0)");cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+  var tg=cx.createRadialGradient(W*1.0,-H*.1,0,W*1.0,-H*.1,H*.7);
+  tg.addColorStop(0,light?"rgba(77,163,255,.22)":"rgba(46,102,255,.38)");tg.addColorStop(1,"rgba(46,102,255,0)");cx.fillStyle=tg;cx.fillRect(0,0,W,H);
+  if(!light){for(i=0;i<stars.length;i++){var s=stars[i];cx.globalAlpha=.35+.55*Math.abs(Math.sin(ts/1400+s.ph));cx.fillStyle="#fff";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.283);cx.fill()}cx.globalAlpha=1}
+  /* ялинки на горизонті */
+  for(i=0;i<trees.length;i++){
+    var tr=trees[i],base=H+6,tiers=4;
+    cx.fillStyle=light?"rgba(70,80,150,.22)":"rgba(6,9,30,.82)";
+    for(j=0;j<tiers;j++){
+      var ty=base-tr.h*(j/tiers)*.78,w=tr.w*(1-j*.2),hh2=tr.h*.42;
+      cx.beginPath();cx.moveTo(tr.x,ty-hh2);cx.lineTo(tr.x+w,ty);cx.lineTo(tr.x-w,ty);cx.closePath();cx.fill();
+    }
+    for(j=0;j<7;j++){
+      var a=.4+.6*Math.abs(Math.sin(ts/700+tr.ph+j*1.3)),ly=base-tr.h*.16-j*tr.h*.1,lx=tr.x+Math.sin(j*2.1+tr.ph)*tr.w*(1-j*.12)*.55;
+      cx.globalAlpha=light?a*.7:a;cx.fillStyle=BULBS[(i+j)%BULBS.length];cx.beginPath();cx.arc(lx,ly,2.4,0,6.283);cx.fill();
+    }
+    cx.globalAlpha=1;
+  }
+  /* гірлянда */
+  var seg=150,n=Math.ceil(W/seg),x0,k;
+  cx.strokeStyle=light?"rgba(60,70,120,.45)":"rgba(255,255,255,.28)";cx.lineWidth=1.4;
+  cx.beginPath();
+  for(i=0;i<n;i++){x0=i*seg;cx.moveTo(x0,4);cx.quadraticCurveTo(x0+seg/2,46,x0+seg,4)}
+  cx.stroke();
+  for(i=0;i<n;i++){
+    x0=i*seg;
+    for(k=1;k<=4;k++){
+      var u=k/5,bx=(1-u)*(1-u)*x0+2*(1-u)*u*(x0+seg/2)+u*u*(x0+seg),by=(1-u)*(1-u)*4+2*(1-u)*u*46+u*u*4;
+      var al=.55+.45*Math.sin(ts/500+i*1.7+k*2.3),col=BULBS[(i*4+k)%BULBS.length];
+      cx.globalAlpha=al*.25;cx.fillStyle=col;cx.beginPath();cx.arc(bx,by+4,10,0,6.283);cx.fill();
+      cx.globalAlpha=Math.min(1,.4+al);cx.beginPath();cx.arc(bx,by+4,3.6,0,6.283);cx.fill();
+    }
+  }
+  cx.globalAlpha=1;
+  /* сніг */
+  cx.fillStyle=light?"rgba(110,130,200,.55)":"rgba(255,255,255,.85)";
+  for(i=0;i<flakes.length;i++){var f=flakes[i];cx.globalAlpha=.35+f.r/4;cx.beginPath();cx.arc(f.x+Math.sin(ts/1500+f.ph)*f.dr,f.y,f.r,0,6.283);cx.fill()}
+  cx.globalAlpha=1;
+}
+function stepFlakes(dt){
+  for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.v*dt;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}}
+}
+
+/* ---------- ялинка на курсорі ---------- */
+var ctree=document.getElementById("ctree"),mx=-100,my=-100,tx=-100,ty=-100,lastSp=0,parts=[],tOn=false;
+var PCOL=["#ff5fa2","#ff9a52","#4da3ff","#ffd54a","#ffffff"];
+function spawn(x,y,n,spread){
+  for(var i=0;i<n;i++)parts.push({x:x,y:y,vx:(Math.random()-.5)*spread,vy:-20-Math.random()*50,life:1,col:PCOL[Math.floor(Math.random()*5)],r:1.2+Math.random()*2.2});
+}
+function burst(x,y,n){if(reduce||!fine||!x)return;spawn(x,y,n||16,260)}
+if(fine&&!reduce){
+  window.addEventListener("pointermove",function(e){
+    if(e.pointerType==="touch")return;
+    mx=e.clientX;my=e.clientY;
+    if(!tOn){tOn=true;tx=mx;ty=my;ctree.classList.add("on")}
+  },{passive:true});
+  document.addEventListener("mouseleave",function(){ctree.classList.remove("on");tOn=false});
+}
+function stepCursor(ts,dt){
+  if(!fine||reduce)return;
+  if(tOn){
+    var px=tx,py=ty;tx+=(mx-tx)*.28;ty+=(my-ty)*.28;
+    ctree.style.transform="translate3d("+(tx+12).toFixed(1)+"px,"+(ty+10).toFixed(1)+"px,0)";
+    if(Math.hypot(tx-px,ty-py)>1.2&&ts-lastSp>45){lastSp=ts;spawn(tx+27,ty+40,1,30)}
+  }
+  fx.clearRect(0,0,W,H);
+  for(var i=parts.length-1;i>=0;i--){
+    var p=parts[i];p.life-=dt*1.1;if(p.life<=0){parts.splice(i,1);continue}
+    p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    fx.globalAlpha=Math.max(0,p.life);fx.fillStyle=p.col;fx.beginPath();fx.arc(p.x,p.y,p.r,0,6.283);fx.fill();
+  }
+  fx.globalAlpha=1;
+}
+function loop(ts){
+  var dt=Math.min(.05,(ts-lastT)/1000||0);lastT=ts;
+  stepFlakes(dt);drawScene(ts);stepCursor(ts,dt);
+  window.requestAnimationFrame(loop);
+}
+
+/* ---------- старт ---------- */
+applyPrefs();
+var h0=location.hash.slice(1);ui.tab=TABS.some(function(x){return x[0]===h0})?h0:"dash";
+resize();window.addEventListener("resize",resize);
+showLoading("Підключення до спільного простору…");
+initAuth();
+if(reduce){drawScene(0);if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: light)");if(mq.addEventListener)mq.addEventListener("change",function(){drawScene(0)})}}
+else window.requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

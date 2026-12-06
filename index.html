@@ -1,5 +1,5 @@
 <!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Пережили зміну</title>
+<title>Ще тримаємось</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -383,7 +383,7 @@ var T={
  who:{uk:"Демо: хто відмічає",pl:"Demo: kto zaznacza"},whoAria:{uk:"Від імені кого діяти",pl:"W czyim imieniu działać"},
  thDark:{uk:"Темна тема",pl:"Ciemny motyw"},thLight:{uk:"Світла тема",pl:"Jasny motyw"},thAuto:{uk:"Автоматично за системою",pl:"Automatycznie wg systemu"},
  greet0:{uk:"Доброї ночі,",pl:"Dobranoc,"},greet1:{uk:"Доброго ранку,",pl:"Dzień dobry,"},greet2:{uk:"Доброго дня,",pl:"Miłego dnia,"},greet3:{uk:"Доброго вечора,",pl:"Dobry wieczór,"},
- slogan:{uk:"Пережили зміну, переживемо все.",pl:"Przeżyliśmy zmianę, przeżyjemy wszystko."},
+ slogan:{uk:"Ще одна кава  і ти точно станеш продуктивним 🧚🏻‍♀️. Напевно 🥲.",pl:"Jeszcze jedna kawa, a na pewno zaczniesz pracować wydajnie 🧚🏻‍♀️. Na pewno 🥲"},
  chipStreak:{uk:"Серія {n} {d}",pl:"Seria {n} {d}"},chipToday:{uk:"Сьогодні зроблено {a} з {b}",pl:"Dziś zrobione {a} z {b}"},chipTotal:{uk:"Усього {n}",pl:"Razem {n}"},
  noAwards:{uk:"Нагород ще немає",pl:"Brak nagród"},sparkAria:{uk:"Відмітки за 14 днів",pl:"Znaczniki z 14 dni"},
  sec_obey:{uk:"Слухняний персонал",pl:"Posłuszny personel"},
@@ -762,7 +762,7 @@ function viewBingo(){
 function showLoading(message){
   var el=document.getElementById("auth-layer");
   el.classList.remove("hidden");
-  el.innerHTML="<div class=\"auth-panel\"><div class=\"auth-brand\">Пережили зміну</div><p>"+esc(message||"Підключення до спільного простору…")+"</p><div class=\"auth-spinner\"></div></div>";
+  el.innerHTML="<div class=\"auth-panel\"><div class=\"auth-brand\">Ще тримаємось</div><p>"+esc(message||"Підключення до спільного простору…")+"</p><div class=\"auth-spinner\"></div></div>";
 }
 function showAuth(mode,message){
   authMode=mode||"login";
@@ -770,7 +770,7 @@ function showAuth(mode,message){
   var isReg=authMode==="signup";
   el.classList.remove("hidden");
   el.innerHTML="<div class=\"auth-panel\">"+
-    "<div class=\"auth-brand\">Пережили зміну</div>"+
+    "<div class=\"auth-brand\">Ще тримаємось</div>"+
     "<p class=\"auth-sub\">"+(isReg?"Створи обліковий запис для команди":"Увійди до спільного простору")+"</p>"+
     (message?"<div class=\"auth-message\">"+esc(message)+"</div>":"")+
     "<form id=\"auth-form\">"+
@@ -900,7 +900,7 @@ function render(){
   app.innerHTML=ui.tab==="top"?viewTop():ui.tab==="feed"?viewFeed():ui.tab==="stats"?viewStats():ui.tab==="bingo"?viewBingo():viewDash();
   document.getElementById("bnav").innerHTML=navHtml();
   var me=user(S.actor);
-  document.getElementById("side").innerHTML="<div class=\"brand\">"+(lang==="pl"?"Przeżyliśmy zmianę":"Пережили зміну")+"<small>"+t("brandSub")+"</small></div>"+navHtml()+"<div class=\"who\">"+avatar(me,"sm")+" <b>"+esc(uname(me))+"</b></div>";
+  document.getElementById("side").innerHTML="<div class=\"brand\">"+(lang==="pl"?"Jakoś się trzymamy":"Ще тримаємось")+"<small>"+t("brandSub")+"</small></div>"+navHtml()+"<div class=\"who\">"+avatar(me,"sm")+" <b>"+esc(uname(me))+"</b></div>";
   document.getElementById("ctrls").innerHTML=ctrlsHtml();
   var tb=TABS.filter(function(x){return x[0]===ui.tab})[0];document.getElementById("ttl").textContent=t(tb[1]);
   document.getElementById("footTxt").textContent=t("foot");

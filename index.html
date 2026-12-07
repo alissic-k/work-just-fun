@@ -1,6 +1,5 @@
 <!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ще тримаємось</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: фон-полотно з новорічною сценою позаду, зверху меню зліва, праворуч скляні картки. Три теми: темна (основна), світла, авто. Акценти: синій, рожевий, помаранчевий. */
@@ -328,14 +327,15 @@ input[type=text]::placeholder{color:var(--dim)}
 <div class="ctree" id="ctree" aria-hidden="true"><svg viewBox="0 0 30 36" width="30" height="36"><path d="M15 2l2 4.4 4.8.6-3.5 3.3.9 4.7L15 12.7l-4.2 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#ffd54a" transform="translate(0 -1) scale(1)"/><path d="M15 8l7 9h-4l6 8h-5l7 8H4l7-8H6l6-8H8z" fill="#1f9d57"/><rect x="13" y="32" width="4" height="4" fill="#7a4a24"/><circle class="b" cx="13" cy="19" r="1.6" fill="#ff5fa2"/><circle class="b" cx="18" cy="24" r="1.6" fill="#ff9a52"/><circle class="b" cx="11" cy="27" r="1.6" fill="#4da3ff"/><circle class="b" cx="19" cy="30" r="1.6" fill="#fff"/></svg></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="auth-layer" id="auth-layer"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script>
 (function(){
 "use strict";
 var PKEY="perezhyly-prefs",DAY=864e5;
 var SUPABASE_URL="https://hmoqowvtcejusynlgbxj.supabase.co";
 var SUPABASE_PUBLISHABLE_KEY="sb_publishable_vOJAjvsqfnqbq2NrLzm92Q_ujjsptmF";
-var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+var sb=null,libOk=!!(window.supabase&&window.supabase.createClient);
+if(libOk)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 var currentUser=null, currentProfile=null, authMode="login", cloudLoading=false, loadingUserId=null;
 var PL_BINGO=[
  "Skaner nie działa","Nie mam noża","Jak włączyć światło?","Co jest na obiad?","Co on powiedział, bo nie słyszałem?","Potrzebuję medyka","Można już iść?","Zgłaszam","Idziemy na wodę","Gdzie jest lider?","Jaką mamy przerwę?","Sasha, zgłoś","Tam ktoś jest?","Idę do toalety jak coś","W końcu jutro wolne","Na tej stacji już ktoś stoi","Poproszę badge","Nie ma kartonów na buty","Podjedź pod G3","Chcę mi się spać","Jaki mam rate?","Czy 83% to jest dużo?","Nie mam taśmiarki","Tylko jedno pytanko"];
@@ -355,7 +355,7 @@ var DEF=[
  {id:"cover",sec:"month",emoji:"🤝",p:.1,text:{uk:"Підміна колеги",pl:"Zastępstwo za kolegę"}},
  {id:"extra",sec:"month",emoji:"➕",p:.1,text:{uk:"Взято додаткову зміну",pl:"Wzięta dodatkowa zmiana"}},
  {id:"inst",sec:"month",emoji:"📣",p:.1,text:{uk:"Піду наведу шуму на ролі інструктора",pl:"Idę narobić hałasu w roli instruktora"}},
- {id:"audit",sec:"month",emoji:"🔍",p:.2,text:{uk:"Знову коханий аудит",pl:"Znowu ukochany audyt"}},
+  {id:"audit",sec:"month",emoji:"🔍",p:.2,text:{uk:"Знову коханий аудит",pl:"Znowu ukochany audyt"}},
  {id:"help",sec:"vibe",emoji:"🙃",p:.25,text:{uk:"Народжене казати «від'їбіться», змушене відповідати «так, звісно допоможу».",pl:"Urodzone, żeby mówić „odczep się”, zmuszone odpowiadać „tak, jasne, pomogę”."}},
  {id:"cool",sec:"vibe",emoji:"✨",p:.3,text:{uk:"Не можу працювати: усі сили йдуть на те, щоб бути прикольним.",pl:"Nie mogę pracować: wszystkie siły idą na utrzymanie fajności."}},
  {id:"pohuy",sec:"vibe",emoji:"🤷",p:.2,text:{uk:"Двічі похуй, тричі поїбать",pl:"Dwa razy wisi mi to, trzy razy mam gdzieś"}},
@@ -383,7 +383,7 @@ var T={
  who:{uk:"Демо: хто відмічає",pl:"Demo: kto zaznacza"},whoAria:{uk:"Від імені кого діяти",pl:"W czyim imieniu działać"},
  thDark:{uk:"Темна тема",pl:"Ciemny motyw"},thLight:{uk:"Світла тема",pl:"Jasny motyw"},thAuto:{uk:"Автоматично за системою",pl:"Automatycznie wg systemu"},
  greet0:{uk:"Доброї ночі,",pl:"Dobranoc,"},greet1:{uk:"Доброго ранку,",pl:"Dzień dobry,"},greet2:{uk:"Доброго дня,",pl:"Miłego dnia,"},greet3:{uk:"Доброго вечора,",pl:"Dobry wieczór,"},
- slogan:{uk:"Ще одна кава  і ти точно станеш продуктивним 🧚🏻‍♀️. Напевно 🥲.",pl:"Jeszcze jedna kawa, a na pewno zaczniesz pracować wydajnie 🧚🏻‍♀️. Na pewno 🥲"},
+ slogan:{uk:"Ще одна кава, і продуктивність гарантована 🧚🏻‍♀️. Напевно 🥲.",pl:"Jeszcze jedna kawa i wydajność gwarantowana 🧚🏻‍♀️. Na pewno 🥲"},
  chipStreak:{uk:"Серія {n} {d}",pl:"Seria {n} {d}"},chipToday:{uk:"Сьогодні зроблено {a} з {b}",pl:"Dziś zrobione {a} z {b}"},chipTotal:{uk:"Усього {n}",pl:"Razem {n}"},
  noAwards:{uk:"Нагород ще немає",pl:"Brak nagród"},sparkAria:{uk:"Відмітки за 14 днів",pl:"Znaczniki z 14 dni"},
  sec_obey:{uk:"Слухняний персонал",pl:"Posłuszny personel"},
@@ -426,6 +426,37 @@ var T={
  tPhExists:{uk:"Така фраза вже є",pl:"Taka fraza już jest"},tPhAdded:{uk:"Додано. З'явиться на нових картках",pl:"Dodano. Pojawi się na nowych kartach"},
  tWin:{uk:"БІНГО! Ви виграли",pl:"BINGO! Wygrywacie"},
  authLogout:{uk:"Вийти",pl:"Wyloguj"},
+ brandName:{uk:"Ще тримаємось",pl:"Jakoś się trzymamy"},
+ auth_connecting:{uk:"Підключення до спільного простору…",pl:"Łączenie ze wspólną przestrzenią…"},
+ auth_loadingData:{uk:"Завантажуємо дані…",pl:"Wczytujemy dane…"},
+ auth_subLogin:{uk:"Увійди до спільного простору",pl:"Zaloguj się do wspólnej przestrzeni"},
+ auth_subSignup:{uk:"Створи обліковий запис для команди",pl:"Utwórz konto dla zespołu"},
+ auth_name:{uk:"Ім’я",pl:"Imię"},
+ auth_namePh:{uk:"Як тебе підписати?",pl:"Jak Cię podpisać?"},
+ auth_email:{uk:"Електронна пошта",pl:"E-mail"},
+ auth_pass:{uk:"Пароль",pl:"Hasło"},
+ auth_passPh:{uk:"Мінімум 6 символів",pl:"Minimum 6 znaków"},
+ auth_code:{uk:"Код запрошення",pl:"Kod zaproszenia"},
+ auth_codePh:{uk:"Його знає лише команда",pl:"Zna go tylko zespół"},
+ auth_btnLogin:{uk:"Увійти",pl:"Zaloguj"},
+ auth_btnSignup:{uk:"Створити акаунт",pl:"Utwórz konto"},
+ auth_wait:{uk:"Секунду…",pl:"Chwileczkę…"},
+ auth_toSignup:{uk:"Ще немає акаунта? Зареєструватися",pl:"Nie masz konta? Zarejestruj się"},
+ auth_toLogin:{uk:"Уже є акаунт? Увійти",pl:"Masz już konto? Zaloguj się"},
+ auth_note:{uk:"Після реєстрації може знадобитися підтвердження електронної пошти.",pl:"Po rejestracji może być wymagane potwierdzenie adresu e-mail."},
+ auth_needName:{uk:"Вкажи ім’я",pl:"Podaj imię"},
+ auth_signedUp:{uk:"Акаунт створено. Якщо прийшов лист із підтвердженням, спершу підтвердь пошту, потім увійди.",pl:"Konto utworzone. Jeśli przyszedł e-mail z potwierdzeniem, najpierw potwierdź adres, potem się zaloguj."},
+ auth_loadFail:{uk:"Не вдалося завантажити дані",pl:"Nie udało się wczytać danych"},
+ auth_noProfile:{uk:"Профіль не знайдено. Напиши адміністраторці.",pl:"Nie znaleziono profilu. Napisz do administratorki."},
+ auth_noConnect:{uk:"Немає зв’язку зі спільним простором",pl:"Brak połączenia ze wspólną przestrzenią"},
+ auth_badCode:{uk:"Невірний код запрошення",pl:"Nieprawidłowy kod zaproszenia"},
+ auth_badLogin:{uk:"Невірна пошта або пароль",pl:"Nieprawidłowy e-mail lub hasło"},
+ auth_notConfirmed:{uk:"Спершу підтвердь пошту за листом",pl:"Najpierw potwierdź adres e-mail z wiadomości"},
+ auth_exists:{uk:"Такий акаунт уже є. Спробуй увійти",pl:"Takie konto już istnieje. Spróbuj się zalogować"},
+ auth_weak:{uk:"Пароль закороткий, потрібно щонайменше 6 символів",pl:"Hasło jest za krótkie, minimum 6 znaków"},
+ auth_noLib:{uk:"Не вдалося завантажити бібліотеку підключення. Онови сторінку або перевір інтернет.",pl:"Nie udało się wczytać biblioteki połączenia. Odśwież stronę lub sprawdź internet."},
+ auth_notSaved:{uk:"Зміна не збереглася. Онови сторінку і спробуй ще раз.",pl:"Zmiana nie została zapisana. Odśwież stronę i spróbuj ponownie."},
+ auth_already:{uk:"Цю дію вже відмічено сьогодні",pl:"Ta akcja jest już dziś zaznaczona"},
  authDeleteUsed:{uk:"Цю дію вже відмічали. Видалення заборонене, щоб не стерти історію інших учасників.",pl:"Ta akcja była już używana. Usuwanie jest zablokowane, aby nie skasować historii innych osób."},
  authError:{uk:"Не вдалося виконати дію. Перевір з’єднання та спробуй ще раз.",pl:"Nie udało się wykonać operacji. Sprawdź połączenie i spróbuj ponownie."}
 };
@@ -759,42 +790,74 @@ function viewBingo(){
 }
 
 /* ---------- Supabase: авторизація та спільні дані ---------- */
-function showLoading(message){
-  var el=document.getElementById("auth-layer");
-  el.classList.remove("hidden");
-  el.innerHTML="<div class=\"auth-panel\"><div class=\"auth-brand\">Ще тримаємось</div><p>"+esc(message||"Підключення до спільного простору…")+"</p><div class=\"auth-spinner\"></div></div>";
+var authView="loading",authMsg="",authLoadKey="auth_connecting",lastSig="",pollTimer=0,pollBusy=false,pollStarted=false,busy={};
+function msgText(m){return Object.prototype.hasOwnProperty.call(T,m)?t(m):m}
+function lockOn(k){if(busy[k])return false;busy[k]=1;return true}
+function lockOff(k){delete busy[k]}
+function localDay(ms){var d=new Date(ms);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function isDup(err){return !!err&&(err.code==="23505"||/duplicate key/i.test(err.message||""))}
+function friendlyErr(err){
+  var m=String((err&&err.message)||"");
+  if(/invalid login credentials/i.test(m))return "auth_badLogin";
+  if(/email not confirmed/i.test(m))return "auth_notConfirmed";
+  if(/already registered|already been registered/i.test(m))return "auth_exists";
+  if(/database error saving new user|invite/i.test(m))return "auth_badCode";
+  if(/password/i.test(m)&&/(6|short|weak)/i.test(m))return "auth_weak";
+  if(/failed to fetch|networkerror|network request/i.test(m))return "authError";
+  return m||"authError";
 }
-function showAuth(mode,message){
-  authMode=mode||"login";
-  var el=document.getElementById("auth-layer");
+async function fetchAll(table,cols,orders){
+  var out=[],from=0,size=1000;
+  for(;;){
+    var q=sb.from(table).select(cols);
+    orders.forEach(function(o){q=q.order(o[0],{ascending:o[1]})});
+    var r=await q.range(from,from+size-1);
+    if(r.error)throw r.error;
+    var rows=r.data||[];out=out.concat(rows);
+    if(rows.length<size)break;
+    from+=size;
+  }
+  return out;
+}
+
+function langBtns(){return [["uk","UA"],["pl","PL"]].map(function(x){return "<button type=\"button\" data-act=\"lang\" data-id=\""+x[0]+"\" aria-pressed=\""+(prefs.lang===x[0])+"\">"+x[1]+"</button>"}).join("")}
+function authShell(inner){
+  var el=document.getElementById("auth-layer");el.classList.remove("hidden");
+  el.innerHTML="<div class=\"auth-panel\"><div class=\"sg\" style=\"margin:0 0 14px auto;width:max-content\">"+langBtns()+"</div><div class=\"auth-brand\">"+t("brandName")+"</div>"+inner+"</div>";
+}
+function showLoading(key){authView="loading";authLoadKey=key||"auth_connecting";authShell("<p>"+esc(msgText(authLoadKey))+"</p><div class=\"auth-spinner\"></div>")}
+function showFatal(){authView="fatal";authShell("<div class=\"auth-message\">"+esc(t("auth_noLib"))+"</div>")}
+function showAuth(mode,msg){
+  authMode=mode||"login";authMsg=msg||"";authView="form";
   var isReg=authMode==="signup";
-  el.classList.remove("hidden");
-  el.innerHTML="<div class=\"auth-panel\">"+
-    "<div class=\"auth-brand\">Ще тримаємось</div>"+
-    "<p class=\"auth-sub\">"+(isReg?"Створи обліковий запис для команди":"Увійди до спільного простору")+"</p>"+
-    (message?"<div class=\"auth-message\">"+esc(message)+"</div>":"")+
-    "<form id=\"auth-form\">"+
-   (isReg?"<label>Ім’я<input name=\"display_name\" type=\"text\" maxlength=\"60\" autocomplete=\"name\" required placeholder=\"Як тебе підписати?\"></label>":"")+
-    "<label>Електронна пошта<input name=\"email\" type=\"email\" autocomplete=\"email\" required placeholder=\"name@example.com\"></label>"+
-    "<label>Пароль<input name=\"password\" type=\"password\" minlength=\"6\" autocomplete=\""+(isReg?"new-password":"current-password")+"\" required placeholder=\"Мінімум 6 символів\"></label>"+
-    "<button class=\"btn auth-submit\" type=\"submit\">"+(isReg?"Створити акаунт":"Увійти")+"</button></form>"+
-    "<button class=\"auth-switch\" type=\"button\" data-auth-mode=\""+(isReg?"login":"signup")+"\">"+(isReg?"Уже маєш акаунт? Увійти":"Ще немає акаунта? Зареєструватися")+"</button>"+
-    "<p class=\"auth-note\">Після реєстрації може знадобитися підтвердження електронної пошти.</p></div>";
+  authShell("<p class=\"auth-sub\">"+t(isReg?"auth_subSignup":"auth_subLogin")+"</p>"+
+   (authMsg?"<div class=\"auth-message\">"+esc(msgText(authMsg))+"</div>":"")+
+   "<form id=\"auth-form\">"+
+   (isReg?"<label>"+t("auth_name")+"<input name=\"display_name\" type=\"text\" maxlength=\"60\" autocomplete=\"name\" required placeholder=\""+esc(t("auth_namePh"))+"\"></label>":"")+
+   "<label>"+t("auth_email")+"<input name=\"email\" type=\"email\" autocomplete=\"email\" required placeholder=\"name@example.com\"></label>"+
+   "<label>"+t("auth_pass")+"<input name=\"password\" type=\"password\" minlength=\"6\" autocomplete=\""+(isReg?"new-password":"current-password")+"\" required placeholder=\""+esc(t("auth_passPh"))+"\"></label>"+
+   (isReg?"<label>"+t("auth_code")+"<input name=\"invite_code\" type=\"text\" autocomplete=\"off\" required placeholder=\""+esc(t("auth_codePh"))+"\"></label>":"")+
+   "<button class=\"btn auth-submit\" type=\"submit\">"+t(isReg?"auth_btnSignup":"auth_btnLogin")+"</button></form>"+
+   "<button class=\"auth-switch\" type=\"button\" data-auth-mode=\""+(isReg?"login":"signup")+"\">"+t(isReg?"auth_toLogin":"auth_toSignup")+"</button>"+
+   "<p class=\"auth-note\">"+t("auth_note")+"</p>");
+}
+function redrawAuth(){
+  var vals={};document.querySelectorAll("#auth-form input").forEach(function(i){vals[i.name]=i.value});
+  if(authView==="loading")showLoading(authLoadKey);else if(authView==="fatal")showFatal();else showAuth(authMode,authMsg);
+  Object.keys(vals).forEach(function(n){var i=document.querySelector("#auth-form [name=\""+n+"\"]");if(i)i.value=vals[n]});
 }
 function hideAuth(){document.getElementById("auth-layer").classList.add("hidden")}
+
 async function submitAuth(form){
   var fd=new FormData(form),email=String(fd.get("email")||"").trim(),password=String(fd.get("password")||"");
-  var button=form.querySelector("button[type=submit]");button.disabled=true;button.textContent="Зачекай…";
+  var button=form.querySelector("button[type=submit]");button.disabled=true;button.textContent=t("auth_wait");
   if(authMode==="signup"){
-   var displayName=String(fd.get("display_name")||"").trim();
-    if(!displayName)throw new Error("Вкажи своє ім’я.");
+    var displayName=String(fd.get("display_name")||"").trim(),code=String(fd.get("invite_code")||"").trim();
+    if(!displayName)throw new Error(t("auth_needName"));
     var hue=Math.floor(Math.random()*360);
-    var result=await sb.auth.signUp({email:email,password:password,options:{data:{name_uk:displayName,name_pl:displayName,avatar_hue:hue}}});
+    var result=await sb.auth.signUp({email:email,password:password,options:{data:{name_uk:displayName,name_pl:displayName,avatar_hue:hue,invite_code:code}}});
     if(result.error)throw result.error;
-    if(!result.data.session){
-      showAuth("login","Реєстрацію створено. Перевір пошту та підтвердь адресу, потім увійди.");
-      return;
-    }
+    if(!result.data.session){showAuth("login","auth_signedUp");return}
   }else{
     var result2=await sb.auth.signInWithPassword({email:email,password:password});
     if(result2.error)throw result2.error;
@@ -805,30 +868,34 @@ async function activateSession(session){
   if(!session||!session.user)return;
   var uid=session.user.id;
   if(loadingUserId===uid)return;
-  if(currentUser&&currentUser.id===uid&&currentProfile){hideAuth();render();return;}
+  if(currentUser&&currentUser.id===uid&&currentProfile){hideAuth();render();return}
   loadingUserId=uid;currentUser=session.user;
-  cloudLoading=true;showLoading("Завантажую профіль і спільні дані…");
+  cloudLoading=true;showLoading("auth_loadingData");
   try{
-    await loadCloudData();
-    cloudLoading=false;hideAuth();render();
+    await loadCloudData(false);
+    cloudLoading=false;hideAuth();render();startPolling();
   }catch(err){
     cloudLoading=false;console.error(err);
-    showAuth("login","Не вдалося завантажити дані: "+((err&&err.message)||"невідома помилка"));
-  }finally{loadingUserId=null;}
+    currentUser=null;currentProfile=null;
+    showAuth("login",t("auth_loadFail")+": "+msgText(friendlyErr(err)));
+  }finally{loadingUserId=null}
 }
-async function loadCloudData(){
+async function loadCloudData(silent){
   var uid=currentUser.id;
-  var results=await Promise.all([
+  var parts=await Promise.all([
     sb.from("profiles").select("id,name_uk,name_pl,avatar_hue"),
     sb.from("actions").select("id,section,emoji,text_uk,text_pl,created_by,sort_order").order("sort_order",{ascending:true}),
-    sb.from("checkins").select("id,user_id,action_id,kind,created_at").order("created_at",{ascending:false}),
-    sb.from("reactions").select("checkin_id,user_id,emoji"),
+    fetchAll("checkins","id,user_id,action_id,kind,created_at",[["created_at",false],["id",false]]),
+    fetchAll("reactions","checkin_id,user_id,emoji",[["checkin_id",true],["user_id",true],["emoji",true]]),
     sb.from("bingo_phrases").select("phrase")
   ]);
-  results.forEach(function(r){if(r.error)throw r.error});
-  var profiles=results[0].data||[],rows=results[1].data||[];
+  [parts[0],parts[1],parts[4]].forEach(function(r){if(r.error)throw r.error});
+  var profiles=parts[0].data||[],rows=parts[1].data||[],cks=parts[2],rxs=parts[3],phr=parts[4].data||[];
   var mine=profiles.filter(function(p){return p.id===uid})[0];
-  if(!mine)throw new Error("Профіль не знайдено. Перевір, чи створився профіль після реєстрації.");
+  if(!mine)throw new Error(t("auth_noProfile"));
+  var sig=[profiles.length,rows.map(function(r){return r.id+r.section+r.sort_order}).join(","),cks.length,cks.length?cks[0].id:"",rxs.length,phr.length].join("|");
+  if(silent&&sig===lastSig)return false;
+  lastSig=sig;
   currentProfile=mine;
   USERS=profiles.map(function(p){return {id:p.id,n:{uk:p.name_uk||"Учасник",pl:p.name_pl||p.name_uk||"Uczestnik"},hue:Number(p.avatar_hue)||210,k:1}});
   var defs={};DEF.forEach(function(a){defs[a.id]=a});
@@ -836,31 +903,46 @@ async function loadCloudData(){
     var d=defs[r.id];
     return {id:r.id,sec:r.section,emoji:r.emoji,text:d?d.text:{uk:r.text_uk||"",pl:r.text_pl||r.text_uk||""},custom:!!r.created_by};
   });
-  S.actions.sort(function(a,b){
-    var ai=rows.findIndex(function(r){return r.id===a.id}),bi=rows.findIndex(function(r){return r.id===b.id});
-    return ai-bi;
-  });
-  S.checkins=(results[2].data||[]).map(function(c){return {id:c.id,u:c.user_id,a:c.kind==="bingo"?"__bingo":c.action_id,t:new Date(c.created_at).getTime()}});
+  S.checkins=cks.map(function(c){return {id:c.id,u:c.user_id,a:c.kind==="bingo"?"__bingo":c.action_id,t:new Date(c.created_at).getTime()}});
   S.reactions={};
-  (results[3].data||[]).forEach(function(r){
+  rxs.forEach(function(r){
     S.reactions[r.checkin_id]=S.reactions[r.checkin_id]||{};
     S.reactions[r.checkin_id][r.emoji]=S.reactions[r.checkin_id][r.emoji]||[];
     S.reactions[r.checkin_id][r.emoji].push(r.user_id);
   });
-  S.bingo={extra:(results[4].data||[]).map(function(p){return p.phrase}),cards:{}};
+  var keep=(S.bingo&&S.bingo.cards)||{};
+  S.bingo={extra:phr.map(function(p){return p.phrase}),cards:keep};
   S.wins={};S.checkins.forEach(function(c){if(c.a==="__bingo")S.wins[c.u]=(S.wins[c.u]||0)+1});
-  var cardRes=await sb.from("bingo_cards").select("card,marked,won_at").eq("user_id",uid).maybeSingle();
-  if(cardRes.error)throw cardRes.error;
-  if(cardRes.data){
-    var card=cardRes.data;
-    S.bingo.cards[uid]={card:card.card||[],marked:card.marked||[],won:!!card.won_at};
-  }else{
-    var fresh=newCard();S.bingo.cards[uid]=fresh;
-    var created=await sb.from("bingo_cards").insert({user_id:uid,card:fresh.card,marked:fresh.marked,won_at:null});
-    if(created.error)throw created.error;
+  S.actor=uid;
+  if(!silent){
+    var cardRes=await sb.from("bingo_cards").select("card,marked,won_at").eq("user_id",uid).maybeSingle();
+    if(cardRes.error)throw cardRes.error;
+    if(cardRes.data){
+      var card=cardRes.data;
+      S.bingo.cards[uid]={card:card.card||[],marked:card.marked||[],won:!!card.won_at,wonAt:card.won_at||null};
+    }else{
+      var fresh=newCard();S.bingo.cards[uid]=fresh;
+      var created=await sb.from("bingo_cards").insert({user_id:uid,card:fresh.card,marked:fresh.marked,won_at:null});
+      if(created.error)throw created.error;
+    }
+    ui.delArm=null;ui.addSec=null;
+    if(!ui.lbAction&&S.actions.length)ui.lbAction=S.actions[0].id;
   }
-  S.actor=uid;ui.delArm=null;ui.addSec=null;
-  if(!ui.lbAction&&S.actions.length)ui.lbAction=S.actions[0].id;
+  return true;
+}
+/* оновлення без перезавантаження: раз на 25 секунд і при поверненні на вкладку */
+async function pollNow(){
+  if(document.hidden||!currentUser||!currentProfile||cloudLoading||pollBusy)return;
+  var a=document.activeElement;
+  if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  if(ui.addSec||ui.delArm||Object.keys(busy).length)return;
+  pollBusy=true;
+  try{if(await loadCloudData(true))render()}catch(e){console.error(e)}finally{pollBusy=false}
+}
+function startPolling(){
+  if(pollStarted)return;pollStarted=true;
+  pollTimer=setInterval(pollNow,25000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)pollNow()});
 }
 function initAuth(){
   sb.auth.onAuthStateChange(function(event,session){
@@ -868,7 +950,7 @@ function initAuth(){
       if(session&&session.user){
         if(!currentUser||currentUser.id!==session.user.id||!currentProfile)activateSession(session);
       }else{
-        currentUser=null;currentProfile=null;loadingUserId=null;USERS=[];S={v:5,actor:null,actions:[],checkins:[],reactions:{},bingo:{extra:[],cards:{}},wins:{}};
+        currentUser=null;currentProfile=null;loadingUserId=null;lastSig="";USERS=[];S={v:5,actor:null,actions:[],checkins:[],reactions:{},bingo:{extra:[],cards:{}},wins:{}};
         showAuth("login");
       }
     });
@@ -876,7 +958,7 @@ function initAuth(){
   sb.auth.getSession().then(function(result){
     if(result.error)throw result.error;
     if(result.data.session)activateSession(result.data.session);else showAuth("login");
-  }).catch(function(err){showAuth("login",(err&&err.message)||"Не вдалося підключитися до Supabase.")});
+  }).catch(function(err){showAuth("login",friendlyErr(err)||"auth_noConnect")});
 }
 document.addEventListener("click",function(ev){
   var switcher=ev.target.closest("[data-auth-mode]");
@@ -915,59 +997,89 @@ function setTab(x){
 /* ---------- події ---------- */
 async function cloudError(err){
   console.error(err);
-  toast((err&&err.message)||t("authError"));
+  toast(msgText(friendlyErr(err)));
 }
 async function toggleAction(actionId,ev){
-  var now=Date.now(),existing=null;
-  S.checkins.forEach(function(c){if(c.u===S.actor&&c.a===actionId&&dk(c.t)===dk(now))existing=c});
-  if(existing){
-    var del=await sb.from("checkins").delete().eq("id",existing.id).eq("user_id",S.actor);
-    if(del.error)throw del.error;
-    S.checkins=S.checkins.filter(function(c){return c.id!==existing.id});
-    toast(t("tRem"));render();return;
-  }
-  var before=lvl(countFor(S.actor,actionId,0)).k;
-  var ins=await sb.from("checkins").insert({user_id:S.actor,action_id:actionId,kind:"action"}).select("id,created_at").single();
-  if(ins.error)throw ins.error;
-  S.checkins.push({id:ins.data.id,u:S.actor,a:actionId,t:new Date(ins.data.created_at).getTime()});
-  var after=lvl(countFor(S.actor,actionId,0));
-  toast(after.k!==before&&after.k!=="none"?t("tLevel",{l:after.t}):t("tSaved"));
-  burst(ev.clientX,ev.clientY);render();
+  var key="a:"+actionId;if(!lockOn(key))return;
+  try{
+    var now=Date.now(),existing=null;
+    S.checkins.forEach(function(c){if(c.u===S.actor&&c.a===actionId&&dk(c.t)===dk(now))existing=c});
+    if(existing){
+      var del=await sb.from("checkins").delete().eq("id",existing.id).eq("user_id",S.actor).select("id");
+      if(del.error)throw del.error;
+      if(!del.data||!del.data.length)throw new Error("auth_notSaved");
+      S.checkins=S.checkins.filter(function(c){return c.id!==existing.id});
+      toast(t("tRem"));render();return;
+    }
+    var before=lvl(countFor(S.actor,actionId,0)).k;
+    var ins=await sb.from("checkins").insert({user_id:S.actor,action_id:actionId,kind:"action",day:localDay(now)}).select("id,created_at").single();
+    if(ins.error){
+      if(isDup(ins.error)){await loadCloudData(true);render();toast(t("auth_already"));return}
+      throw ins.error;
+    }
+    S.checkins.push({id:ins.data.id,u:S.actor,a:actionId,t:new Date(ins.data.created_at).getTime()});
+    var after=lvl(countFor(S.actor,actionId,0));
+    toast(after.k!==before&&after.k!=="none"?t("tLevel",{l:after.t}):t("tSaved"));
+    burst(ev.clientX,ev.clientY);render();
+  }finally{lockOff(key)}
 }
 async function deleteCustomAction(actionId){
-  var count=await sb.from("checkins").select("id",{count:"exact",head:true}).eq("action_id",actionId);
-  if(count.error)throw count.error;
-  if(count.count>0){toast(t("authDeleteUsed"));ui.delArm=null;render();return}
-  var del=await sb.from("actions").delete().eq("id",actionId).eq("created_by",S.actor);
-  if(del.error)throw del.error;
-  S.actions=S.actions.filter(function(x){return x.id!==actionId});
-  ui.delArm=null;render();toast(t("tActDel"));
+  var key="d:"+actionId;if(!lockOn(key))return;
+  try{
+    var count=await sb.from("checkins").select("id",{count:"exact",head:true}).eq("action_id",actionId);
+    if(count.error)throw count.error;
+    if(count.count>0){toast(t("authDeleteUsed"));ui.delArm=null;render();return}
+    var del=await sb.from("actions").delete().eq("id",actionId).eq("created_by",S.actor).select("id");
+    if(del.error)throw del.error;
+    if(!del.data||!del.data.length)throw new Error("auth_notSaved");
+    S.actions=S.actions.filter(function(x){return x.id!==actionId});
+    ui.delArm=null;render();toast(t("tActDel"));
+  }finally{lockOff(key)}
 }
 async function toggleReaction(checkinId,emoji){
-  var rx=S.reactions[checkinId]=S.reactions[checkinId]||{},list=rx[emoji]=rx[emoji]||[],ix=list.indexOf(S.actor);
-  if(ix>-1){
-    var del=await sb.from("reactions").delete().eq("checkin_id",checkinId).eq("user_id",S.actor).eq("emoji",emoji);
-    if(del.error)throw del.error;list.splice(ix,1);
-  }else{
-    var ins=await sb.from("reactions").insert({checkin_id:checkinId,user_id:S.actor,emoji:emoji});
-    if(ins.error)throw ins.error;list.push(S.actor);
-  }
-  render();
+  var key="r:"+checkinId+emoji;if(!lockOn(key))return;
+  try{
+    var rx=S.reactions[checkinId]=S.reactions[checkinId]||{},list=rx[emoji]=rx[emoji]||[],ix=list.indexOf(S.actor);
+    if(ix>-1){
+      var del=await sb.from("reactions").delete().eq("checkin_id",checkinId).eq("user_id",S.actor).eq("emoji",emoji);
+      if(del.error)throw del.error;
+      list.splice(list.indexOf(S.actor),1);
+    }else{
+      var ins=await sb.from("reactions").insert({checkin_id:checkinId,user_id:S.actor,emoji:emoji});
+      if(ins.error&&!isDup(ins.error))throw ins.error;
+      if(list.indexOf(S.actor)<0)list.push(S.actor);
+    }
+    render();
+  }finally{lockOff(key)}
 }
-async function saveBingoCard(card){
-  var row={user_id:S.actor,card:card.card,marked:card.marked,won_at:card.won?new Date().toISOString():null};
-  var res=await sb.from("bingo_cards").upsert(row,{onConflict:"user_id"});
-  if(res.error)throw res.error;
+var bingoSave=Promise.resolve();
+function saveBingoCard(card){
+  if(card.won&&!card.wonAt)card.wonAt=new Date().toISOString();
+  var row={user_id:S.actor,card:card.card.slice(),marked:card.marked.slice(),won_at:card.won?card.wonAt:null};
+  var job=bingoSave.then(async function(){
+    var res=await sb.from("bingo_cards").upsert(row,{onConflict:"user_id"});
+    if(res.error)throw res.error;
+  });
+  bingoSave=job.catch(function(){});
+  return job;
 }
 async function createBingoCard(){
-  var card=newCard();S.bingo.cards[S.actor]=card;
-  await saveBingoCard(card);render();toast(t("tNewCard"));
+  if(!lockOn("bingo"))return;
+  var prev=S.bingo.cards[S.actor];
+  try{
+    var card=newCard();S.bingo.cards[S.actor]=card;render();
+    await saveBingoCard(card);toast(t("tNewCard"));
+  }catch(err){S.bingo.cards[S.actor]=prev;render();throw err}
+  finally{lockOff("bingo")}
 }
 async function markBingoCell(index,ev){
   var card=S.bingo.cards[S.actor];if(!card||card.card[index]==="__free")return;
+  if(!lockOn("bingo"))return;
+  var wasWon=card.won,wasAt=card.wonAt;
   card.marked[index]=!card.marked[index];
   var wonNow=card.marked.every(Boolean)&&!card.won;
   if(wonNow)card.won=true;
+  render();
   try{
     await saveBingoCard(card);
     if(wonNow){
@@ -975,20 +1087,20 @@ async function markBingoCell(index,ev){
       if(ins.error)throw ins.error;
       S.checkins.push({id:ins.data.id,u:S.actor,a:"__bingo",t:new Date(ins.data.created_at).getTime()});
       S.wins[S.actor]=(S.wins[S.actor]||0)+1;
-      toast(t("tWin"));burst(ev.clientX,ev.clientY,40);
+      toast(t("tWin"));burst(ev.clientX,ev.clientY,40);render();
     }
-    render();
   }catch(err){
-    if(wonNow){card.won=false;card.marked[index]=false;try{await saveBingoCard(card)}catch(e){}}
-    throw err;
-  }
+    card.marked[index]=!card.marked[index];card.won=wasWon;card.wonAt=wasAt;
+    try{await saveBingoCard(card)}catch(e){}
+    render();throw err;
+  }finally{lockOff("bingo")}
 }
 document.addEventListener("click",function(ev){
   var tab=ev.target.closest("[data-tab]");if(tab){setTab(tab.getAttribute("data-tab"));return}
   var b=ev.target.closest("[data-act]");if(!b)return;
   var act=b.getAttribute("data-act"),id=b.getAttribute("data-id");
   if(act==="theme"){prefs.theme=id;savePrefs();applyPrefs();render()}
-  else if(act==="lang"){prefs.lang=id;savePrefs();applyPrefs();render()}
+  else if(act==="lang"){prefs.lang=id;savePrefs();applyPrefs();if(currentUser&&currentProfile)render();else redrawAuth()}
   else if(act==="logout"){sb.auth.signOut().then(function(r){if(r.error)throw r.error}).catch(cloudError)}
   else if(act==="tap"){toggleAction(id,ev).catch(cloudError)}
   else if(act==="del"){
@@ -1005,7 +1117,7 @@ document.addEventListener("click",function(ev){
 document.addEventListener("submit",function(ev){
   var f=ev.target;
   if(f.id==="auth-form"){
-    ev.preventDefault();submitAuth(f).catch(function(err){showAuth(authMode,(err&&err.message)||t("authError"))});return;
+    ev.preventDefault();submitAuth(f).catch(function(err){showAuth(authMode,friendlyErr(err))});return;
   }
   ev.preventDefault();
   if(f.getAttribute("data-sec")){
@@ -1142,8 +1254,7 @@ function loop(ts){
 applyPrefs();
 var h0=location.hash.slice(1);ui.tab=TABS.some(function(x){return x[0]===h0})?h0:"dash";
 resize();window.addEventListener("resize",resize);
-showLoading("Підключення до спільного простору…");
-initAuth();
+if(libOk){showLoading("auth_connecting");initAuth();}else{showFatal();}
 if(reduce){drawScene(0);if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: light)");if(mq.addEventListener)mq.addEventListener("change",function(){drawScene(0)})}}
 else window.requestAnimationFrame(loop);
 })();

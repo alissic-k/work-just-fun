@@ -774,7 +774,7 @@ function showAuth(mode,message){
     "<p class=\"auth-sub\">"+(isReg?"Створи обліковий запис для команди":"Увійди до спільного простору")+"</p>"+
     (message?"<div class=\"auth-message\">"+esc(message)+"</div>":"")+
     "<form id=\"auth-form\">"+
-    (isReg?"<label>Ім’я українською<input name=\"name_uk\" type=\"text\" maxlength=\"60\" autocomplete=\"name\" required placeholder=\"Наприклад, Владислава\"></label><label>Ім’я польською<input name=\"name_pl\" type=\"text\" maxlength=\"60\" required placeholder=\"Np. Władysława\"></label>":"")+
+   (isReg?"<label>Ім’я<input name=\"display_name\" type=\"text\" maxlength=\"60\" autocomplete=\"name\" required placeholder=\"Як тебе підписати?\"></label>":"")+
     "<label>Електронна пошта<input name=\"email\" type=\"email\" autocomplete=\"email\" required placeholder=\"name@example.com\"></label>"+
     "<label>Пароль<input name=\"password\" type=\"password\" minlength=\"6\" autocomplete=\""+(isReg?"new-password":"current-password")+"\" required placeholder=\"Мінімум 6 символів\"></label>"+
     "<button class=\"btn auth-submit\" type=\"submit\">"+(isReg?"Створити акаунт":"Увійти")+"</button></form>"+
@@ -786,10 +786,10 @@ async function submitAuth(form){
   var fd=new FormData(form),email=String(fd.get("email")||"").trim(),password=String(fd.get("password")||"");
   var button=form.querySelector("button[type=submit]");button.disabled=true;button.textContent="Зачекай…";
   if(authMode==="signup"){
-    var nameUk=String(fd.get("name_uk")||"").trim(),namePl=String(fd.get("name_pl")||"").trim();
-    if(!nameUk||!namePl)throw new Error("Заповни обидва варіанти імені.");
+   var displayName=String(fd.get("display_name")||"").trim();
+    if(!displayName)throw new Error("Вкажи своє ім’я.");
     var hue=Math.floor(Math.random()*360);
-    var result=await sb.auth.signUp({email:email,password:password,options:{data:{name_uk:nameUk,name_pl:namePl,avatar_hue:hue}}});
+    var result=await sb.auth.signUp({email:email,password:password,options:{data:{name_uk:displayName,name_pl:displayName,avatar_hue:hue}}});
     if(result.error)throw result.error;
     if(!result.data.session){
       showAuth("login","Реєстрацію створено. Перевір пошту та підтвердь адресу, потім увійди.");

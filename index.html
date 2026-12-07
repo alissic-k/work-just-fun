@@ -995,6 +995,18 @@ function setTab(x){
 }
 
 /* ---------- події ---------- */
+/* автопереклад нових дій: UA <-> PL (MyMemory, без ключа); якщо не вийшло, текст лишається як є */
+async function autoTr(text){
+  var src=/[а-яіїєґА-ЯІЇЄҐ]/.test(text)?"uk":"pl",dst=src==="uk"?"pl":"uk",out={uk:text,pl:text};
+  try{
+    var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},6000);
+    var r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+src+"|"+dst,{signal:ctl.signal});
+    clearTimeout(tm);
+    var j=await r.json(),tt=j&&j.responseData&&j.responseData.translatedText;
+    if(tt&&Number(j.responseStatus)===200&&!/MYMEMORY WARNING|INVALID/i.test(tt))out[dst]=tt;
+  }catch(e){console.warn("translate",e)}
+  return out;
+}
 async function cloudError(err){
   console.error(err);
   toast(msgText(friendlyErr(err)));
@@ -1124,7 +1136,8 @@ document.addEventListener("submit",function(ev){
     (async function(){
       var tx=document.getElementById("na-text").value.trim();if(!tx)return;
       var em=document.getElementById("na-emoji").value.trim()||"⭐";
-      var action={id:"u"+Date.now().toString(36),section:f.getAttribute("data-sec"),emoji:em,text_uk:tx,text_pl:tx,created_by:S.actor,sort_order:S.actions.length+1};
+      var tr=await autoTr(tx);
+      var action={id:"u"+Date.now().toString(36),section:f.getAttribute("data-sec"),emoji:em,text_uk:tr.uk,text_pl:tr.pl,created_by:S.actor,sort_order:S.actions.length+1};
       var ins=await sb.from("actions").insert(action).select("id,section,emoji,text_uk,text_pl,created_by,sort_order").single();
       if(ins.error)throw ins.error;
       S.actions.push({id:ins.data.id,sec:ins.data.section,emoji:ins.data.emoji,text:{uk:ins.data.text_uk,pl:ins.data.text_pl},custom:true});

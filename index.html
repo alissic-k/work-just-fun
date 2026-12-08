@@ -99,6 +99,7 @@ svg.i{display:block;flex:none}
 .av.xl{width:112px;height:112px;font-size:46px;box-shadow:0 0 0 3px var(--t3),0 0 30px rgba(255,95,162,.35)}
 .av-btn{display:inline-flex;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;flex:none}
 .pf-wrap{display:grid;gap:14px;max-width:760px;width:100%;grid-template-columns:minmax(0,1fr)}.pf-wrap .a-ach{grid-area:auto}
+.pf-back{justify-self:start}
 .pf-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .pf-btns{display:flex;gap:8px;flex-wrap:wrap}
 .pf-form{display:grid;gap:10px;margin-top:16px;max-width:420px}
@@ -143,7 +144,6 @@ svg.i{display:block;flex:none}
 .linkbtn{background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;font-size:13.5px}
 .addf{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-top:4px}
 .addf .full{grid-column:1/-1;display:flex;gap:8px}
-.addf .trbox{grid-column:1/-1;display:grid;gap:6px;font-size:12px;color:var(--t2,#b5bdd1)}
 input[type=text]{width:100%;min-width:0;background:var(--t2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);font-size:15px}
 input[type=text]::placeholder{color:var(--dim)}
 .btn{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700}
@@ -435,14 +435,12 @@ var T={
  tPhExists:{uk:"Така фраза вже є",pl:"Taka fraza już jest"},tPhAdded:{uk:"Додано. З'явиться на нових картках",pl:"Dodano. Pojawi się na nowych kartach"},
  tWin:{uk:"БІНГО! Ви виграли",pl:"BINGO! Wygrywacie"},
  authLogout:{uk:"Вийти",pl:"Wyloguj"},
- nav_profile:{uk:"Профіль",pl:"Profil"},
+ nav_profile:{uk:"Профіль",pl:"Profil"},nav_home:{uk:"На головну",pl:"Na stronę główną"},
  pf_change:{uk:"Змінити фото",pl:"Zmień zdjęcie"},pf_remove:{uk:"Видалити фото",pl:"Usuń zdjęcie"},
  pf_hint:{uk:"Фото стискається до квадрата, його бачать усі учасники.",pl:"Zdjęcie jest przycinane do kwadratu i widzą je wszyscy uczestnicy."},
  pf_name:{uk:"Ім’я",pl:"Imię"},pf_save:{uk:"Зберегти ім’я",pl:"Zapisz imię"},
  pf_saved:{uk:"Збережено",pl:"Zapisano"},pf_wins:{uk:"Бінго-перемог: {n}",pl:"Wygranych w bingo: {n}"},
  pf_badFile:{uk:"Це не схоже на зображення. Спробуй інше фото.",pl:"To nie wygląda na obraz. Spróbuj innego zdjęcia."},
- trCheck:{uk:"Перевір переклад ({l}) і виправ, якщо треба",pl:"Sprawdź tłumaczenie ({l}) i popraw, jeśli trzeba"},
- trSave:{uk:"Зберегти дію",pl:"Zapisz akcję"},
  brandName:{uk:"Ще тримаємось",pl:"Jakoś się trzymamy"},
  auth_connecting:{uk:"Підключення до спільного простору…",pl:"Łączenie ze wspólną przestrzenią…"},
  auth_loadingData:{uk:"Завантажуємо дані…",pl:"Wczytujemy dane…"},
@@ -1003,7 +1001,7 @@ function render(){
   app.innerHTML=ui.tab==="profile"?viewProfile():ui.tab==="top"?viewTop():ui.tab==="feed"?viewFeed():ui.tab==="stats"?viewStats():ui.tab==="bingo"?viewBingo():viewDash();
   document.getElementById("bnav").innerHTML=navHtml();
   var me=user(S.actor);
-  document.getElementById("side").innerHTML="<div class=\"brand\">"+(lang==="pl"?"Jakoś się trzymamy":"Ще тримаємось")+"<small>"+t("brandSub")+"</small></div>"+navHtml()+"<div class=\"who\"><button type=\"button\" class=\"av-btn\" data-tab=\"profile\" aria-label=\""+esc(t("nav_profile"))+"\">"+avatar(me,"sm")+"</button> <b>"+esc(uname(me))+"</b></div>";
+  document.getElementById("side").innerHTML="<div class=\"brand\" data-tab=\"dash\" role=\"link\" tabindex=\"0\" style=\"cursor:pointer\">"+(lang==="pl"?"Jakoś się trzymamy":"Ще тримаємось")+"<small>"+t("brandSub")+"</small></div>"+navHtml()+"<div class=\"who\"><button type=\"button\" class=\"av-btn\" data-tab=\"profile\" aria-label=\""+esc(t("nav_profile"))+"\">"+avatar(me,"sm")+"</button> <b>"+esc(uname(me))+"</b></div>";
   document.getElementById("ctrls").innerHTML=ctrlsHtml();
   var tb=TABS.filter(function(x){return x[0]===ui.tab})[0]||["profile","nav_profile"];document.getElementById("ttl").textContent=t(tb[1]);
   document.getElementById("footTxt").textContent=t("foot");
@@ -1019,7 +1017,7 @@ function setTab(x){
 /* ---------- профіль і фото ---------- */
 function viewProfile(){
   var me=user(S.actor),v=valid().filter(function(c){return c.u===S.actor}),st=streak(S.actor,null),wins=(S.wins&&S.wins[S.actor])||0;
-  var h="<div class=\"pf-wrap\"><section class=\"card pf-card\"><div class=\"pf-top\">"+avatar(me,"xl")+"<div class=\"pf-btns\"><button class=\"btn\" type=\"button\" data-act=\"pf-photo\">"+t("pf_change")+"</button>"+
+  var h="<div class=\"pf-wrap\"><button type=\"button\" class=\"btn ghost pf-back\" data-tab=\"dash\">← "+t("nav_home")+"</button><section class=\"card pf-card\"><div class=\"pf-top\">"+avatar(me,"xl")+"<div class=\"pf-btns\"><button class=\"btn\" type=\"button\" data-act=\"pf-photo\">"+t("pf_change")+"</button>"+
    (me.photo?"<button class=\"btn ghost\" type=\"button\" data-act=\"pf-remove\">"+t("pf_remove")+"</button>":"")+
    "<input type=\"file\" id=\"pf-file\" accept=\"image/*\" hidden></div></div><p class=\"muted\" style=\"font-size:12.5px;margin:10px 0 0\">"+t("pf_hint")+"</p>"+
    "<form id=\"profile-form\" class=\"pf-form\"><label>"+t("pf_name")+"<input id=\"pf-name\" type=\"text\" maxlength=\"60\" required autocomplete=\"name\" value=\""+esc(me.n[lang])+"\"></label><button class=\"btn\" type=\"submit\">"+t("pf_save")+"</button></form>"+
@@ -1220,19 +1218,7 @@ document.addEventListener("submit",function(ev){
     (async function(){
       var tx=document.getElementById("na-text").value.trim();if(!tx)return;
       var em=document.getElementById("na-emoji").value.trim()||"⭐";
-      var trIn=document.getElementById("na-tr");
-      if(!trIn){
-        var btn=f.querySelector("button[type=submit]");btn.disabled=true;
-        var g=await autoTr(tx);btn.disabled=false;
-        var src=/[а-яіїєґА-ЯІЇЄҐ]/.test(tx)?"uk":"pl",dst=src==="uk"?"pl":"uk";
-        var wrap=document.createElement("label");wrap.className="trbox";
-        wrap.innerHTML="<span>"+esc(t("trCheck",{l:dst==="pl"?"PL":"UA"}))+"</span><input type=\"text\" id=\"na-tr\" maxlength=\"160\" autocomplete=\"off\">";
-        f.insertBefore(wrap,f.querySelector(".full"));
-        var inp=wrap.querySelector("input");inp.value=g[dst];f.setAttribute("data-src",src);
-        document.getElementById("na-text").readOnly=true;btn.textContent=t("trSave");inp.focus();return;
-      }
-      var srcL=f.getAttribute("data-src")||"uk",dstL=srcL==="uk"?"pl":"uk",tr={};
-      tr[srcL]=tx;tr[dstL]=trIn.value.trim()||tx;
+      var tr=await autoTr(tx);
       var action={id:"u"+Date.now().toString(36),section:f.getAttribute("data-sec"),emoji:em,text_uk:tr.uk,text_pl:tr.pl,created_by:S.actor,sort_order:S.actions.length+1};
       var ins=await sb.from("actions").insert(action).select("id,section,emoji,text_uk,text_pl,created_by,sort_order").single();
       if(ins.error)throw ins.error;

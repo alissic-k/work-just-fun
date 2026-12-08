@@ -96,6 +96,14 @@ svg.i{display:block;flex:none}
 .av.lg{width:68px;height:68px;font-size:28px;box-shadow:0 0 0 3px var(--t3),0 0 26px rgba(255,95,162,.35)}
 .av.sm{width:26px;height:26px;font-size:11px}
 .av.sq{border-radius:12px}
+.av.xl{width:112px;height:112px;font-size:46px;box-shadow:0 0 0 3px var(--t3),0 0 30px rgba(255,95,162,.35)}
+.av-btn{display:inline-flex;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;flex:none}
+.pf-wrap{display:grid;gap:14px;max-width:760px;width:100%;grid-template-columns:minmax(0,1fr)}.pf-wrap .a-ach{grid-area:auto}
+.pf-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.pf-btns{display:flex;gap:8px;flex-wrap:wrap}
+.pf-form{display:grid;gap:10px;margin-top:16px;max-width:420px}
+.pf-form label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.pf-form input{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--t2);color:inherit;font:inherit}
 .greet{font-size:13.5px;color:var(--muted)}
 .hero h2{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .slogan{font-size:13.5px;color:var(--muted);margin-top:4px}
@@ -135,6 +143,7 @@ svg.i{display:block;flex:none}
 .linkbtn{background:none;border:0;padding:4px 0;color:var(--blue);font-weight:600;font-size:13.5px}
 .addf{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-top:4px}
 .addf .full{grid-column:1/-1;display:flex;gap:8px}
+.addf .trbox{grid-column:1/-1;display:grid;gap:6px;font-size:12px;color:var(--t2,#b5bdd1)}
 input[type=text]{width:100%;min-width:0;background:var(--t2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--fg);font-size:15px}
 input[type=text]::placeholder{color:var(--dim)}
 .btn{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700}
@@ -348,15 +357,15 @@ var SECS=[
 ];
 var DEF=[
  {id:"shift",sec:"obey",emoji:"🥲",p:.55,text:{uk:"Ще одну зміну пережито",pl:"Kolejna zmiana przeżyta"}},
- {id:"lunch",sec:"obey",emoji:"🍽️",p:.45,text:{uk:"Дожито до обіду 💪🏻",pl:"Dotrwane do obiadu 💪🏻"}},
- {id:"brk",sec:"obey",emoji:"⏱️",p:.35,text:{uk:"Перерва! Офіційно призупиняю життєві функції на найближчі 15 хвилин🪫☕️",pl:"Przerwa! Oficjalnie zawieszam funkcje życiowe na najbliższe 15 minut 🪫☕️"}},
+ {id:"lunch",sec:"obey",emoji:"🍽️",p:.45,text:{uk:"Дожито до обіду",pl:"Dotrwane do obiadu"}},
+ {id:"brk",sec:"obey",emoji:"⏱️",p:.35,text:{uk:"Перерва нарешті настала",pl:"Przerwa w końcu nadeszła"}},
   {id:"andon",sec:"obey",emoji:"🚨",p:.25,text:{uk:"Скільки можна звонити в той довбаний Андон?",pl:"Ile można dzwonić na ten cholerny Andon?"}},
  {id:"gossip",sec:"obey",emoji:"🗣️",p:.3,text:{uk:"Плітки в пріоритеті, робота почекає",pl:"Plotki priorytetem, praca poczeka"}},
- {id:"cover",sec:"month",emoji:"🤝",p:.1,text:{uk:"Статус дня: офіційний спонсор вихідного дня мого колеги 🏆☕️",pl:"Status dnia: oficjalny sponsor dnia wolnego mojego kolegi 🏆☕️"}},
- {id:"extra",sec:"month",emoji:"➕",p:.1,text:{uk:"Знову треба розрулити цей цирк, бо сам він, на жаль, не розгребеться 🎪🧹",pl:"Znowu trzeba ogarnąć ten cyrk, bo samo się niestety nie zrobi 🎪🧹"}},
+ {id:"cover",sec:"month",emoji:"🤝",p:.1,text:{uk:"Підміна колеги",pl:"Zastępstwo za kolegę"}},
+ {id:"extra",sec:"month",emoji:"➕",p:.1,text:{uk:"Взято додаткову зміну",pl:"Wzięta dodatkowa zmiana"}},
  {id:"inst",sec:"month",emoji:"📣",p:.1,text:{uk:"Піду наведу шуму на ролі інструктора",pl:"Idę narobić hałasu w roli instruktora"}},
-  {id:"audit",sec:"month",emoji:"🔍",p:.2,text:{uk:"Знову коханий аудит 💞",pl:"Znowu ukochany audyt 💞"}},
- {id:"help",sec:"vibe",emoji:"🙃",p:.25,text:{uk:"Народжений казати «від'їбіться», змушений відповідати «так, звісно допоможу».",pl:"Urodzony, żeby mówić „odczep się”, zmuszony odpowiadać „tak, jasne, pomogę”."}},
+  {id:"audit",sec:"month",emoji:"🔍",p:.2,text:{uk:"Знову коханий аудит",pl:"Znowu ukochany audyt"}},
+ {id:"help",sec:"vibe",emoji:"🙃",p:.25,text:{uk:"Народжене казати «від'їбіться», змушене відповідати «так, звісно допоможу».",pl:"Urodzone, żeby mówić „odczep się”, zmuszone odpowiadać „tak, jasne, pomogę”."}},
  {id:"cool",sec:"vibe",emoji:"✨",p:.3,text:{uk:"Не можу працювати: усі сили йдуть на те, щоб бути прикольним.",pl:"Nie mogę pracować: wszystkie siły idą na utrzymanie fajności."}},
  {id:"pohuy",sec:"vibe",emoji:"🤷",p:.2,text:{uk:"Двічі похуй, тричі поїбать",pl:"Dwa razy wisi mi to, trzy razy mam gdzieś"}},
  {id:"tmrw",sec:"vibe",emoji:"🎉",p:.2,text:{uk:"Нарешті завтра вихідний",pl:"W końcu jutro wolne"}},
@@ -383,7 +392,7 @@ var T={
  who:{uk:"Демо: хто відмічає",pl:"Demo: kto zaznacza"},whoAria:{uk:"Від імені кого діяти",pl:"W czyim imieniu działać"},
  thDark:{uk:"Темна тема",pl:"Ciemny motyw"},thLight:{uk:"Світла тема",pl:"Jasny motyw"},thAuto:{uk:"Автоматично за системою",pl:"Automatycznie wg systemu"},
  greet0:{uk:"Доброї ночі,",pl:"Dobranoc,"},greet1:{uk:"Доброго ранку,",pl:"Dzień dobry,"},greet2:{uk:"Доброго дня,",pl:"Miłego dnia,"},greet3:{uk:"Доброго вечора,",pl:"Dobry wieczór,"},
- slogan:{uk:"Ще одна кава і продуктивність гарантована 🧚🏻‍♀️ Напевно 🥲 ",pl:"Jeszcze jedna kawa i wydajność gwarantowana 🧚🏻‍♀️Na pewno 🥲"},
+ slogan:{uk:"Ще одна кава, і продуктивність гарантована 🧚🏻‍♀️. Напевно 🥲.",pl:"Jeszcze jedna kawa i wydajność gwarantowana 🧚🏻‍♀️. Na pewno 🥲"},
  chipStreak:{uk:"Серія {n} {d}",pl:"Seria {n} {d}"},chipToday:{uk:"Сьогодні зроблено {a} з {b}",pl:"Dziś zrobione {a} z {b}"},chipTotal:{uk:"Усього {n}",pl:"Razem {n}"},
  noAwards:{uk:"Нагород ще немає",pl:"Brak nagród"},sparkAria:{uk:"Відмітки за 14 днів",pl:"Znaczniki z 14 dni"},
  sec_obey:{uk:"Слухняний персонал",pl:"Posłuszny personel"},
@@ -426,6 +435,14 @@ var T={
  tPhExists:{uk:"Така фраза вже є",pl:"Taka fraza już jest"},tPhAdded:{uk:"Додано. З'явиться на нових картках",pl:"Dodano. Pojawi się na nowych kartach"},
  tWin:{uk:"БІНГО! Ви виграли",pl:"BINGO! Wygrywacie"},
  authLogout:{uk:"Вийти",pl:"Wyloguj"},
+ nav_profile:{uk:"Профіль",pl:"Profil"},
+ pf_change:{uk:"Змінити фото",pl:"Zmień zdjęcie"},pf_remove:{uk:"Видалити фото",pl:"Usuń zdjęcie"},
+ pf_hint:{uk:"Фото стискається до квадрата, його бачать усі учасники.",pl:"Zdjęcie jest przycinane do kwadratu i widzą je wszyscy uczestnicy."},
+ pf_name:{uk:"Ім’я",pl:"Imię"},pf_save:{uk:"Зберегти ім’я",pl:"Zapisz imię"},
+ pf_saved:{uk:"Збережено",pl:"Zapisano"},pf_wins:{uk:"Бінго-перемог: {n}",pl:"Wygranych w bingo: {n}"},
+ pf_badFile:{uk:"Це не схоже на зображення. Спробуй інше фото.",pl:"To nie wygląda na obraz. Spróbuj innego zdjęcia."},
+ trCheck:{uk:"Перевір переклад ({l}) і виправ, якщо треба",pl:"Sprawdź tłumaczenie ({l}) i popraw, jeśli trzeba"},
+ trSave:{uk:"Зберегти дію",pl:"Zapisz akcję"},
  brandName:{uk:"Ще тримаємось",pl:"Jakoś się trzymamy"},
  auth_connecting:{uk:"Підключення до спільного простору…",pl:"Łączenie ze wspólną przestrzenią…"},
  auth_loadingData:{uk:"Завантажуємо дані…",pl:"Wczytujemy dane…"},
@@ -495,7 +512,10 @@ function ago(x){
   return t("ago_d",{n:Math.round((sod(now)-sod(x))/DAY)});
 }
 function user(id){for(var i=0;i<USERS.length;i++)if(USERS[i].id===id)return USERS[i];return {id:id,n:{uk:"Учасник",pl:"Uczestnik"},hue:210,k:1}}
-function avatar(u,cls){return "<span class=\"av "+(cls||"")+"\" style=\"background:linear-gradient(135deg,hsl("+u.hue+" 72% 56%),hsl("+(u.hue+45)+" 72% 42%))\" aria-hidden=\"true\">"+esc(uname(u).slice(0,1))+"</span>"}
+function avatar(u,cls){
+  var bg="linear-gradient(135deg,hsl("+u.hue+" 72% 56%),hsl("+(u.hue+45)+" 72% 42%))";
+  if(u.photo)return "<span class=\"av "+(cls||"")+"\" style=\"background:url('"+esc(u.photo)+"') center/cover,"+bg+"\" aria-hidden=\"true\"></span>";
+  return "<span class=\"av "+(cls||"")+"\" style=\"background:"+bg+"\" aria-hidden=\"true\">"+esc(uname(u).slice(0,1))+"</span>"}
 function ico(n,s){return "<svg class=\"i\" viewBox=\"0 0 24 24\" width=\""+(s||20)+"\" height=\""+(s||20)+"\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">"+ICONS[n]+"</svg>"}
 var ICONS={
  home:"<path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/>",
@@ -635,7 +655,7 @@ function heroCard(me,now){
   var earned=achievements(me).filter(function(a){return a.done}).slice(-3).reverse(),tr="";
   if(earned.length)earned.forEach(function(a){tr+="<span class=\"badge\" title=\""+esc(a.name)+"\" role=\"img\" aria-label=\""+esc(a.name)+"\">"+a.emoji+"</span>"});
   else tr="<span class=\"badge off\" aria-hidden=\"true\">🏅</span><span class=\"muted\" style=\"font-size:13px\">"+t("noAwards")+"</span>";
-  return "<section class=\"card hero a-hero\"><div class=\"hero-top\"><div class=\"who-block\">"+avatar(u,"lg")+"<div style=\"min-width:0\"><div class=\"greet\">"+t(greetKey(new Date(now).getHours()))+"</div><h2>"+esc(uname(u))+"!</h2><p class=\"slogan\">"+t("slogan")+"</p></div></div><div class=\"trophies\">"+tr+"</div></div>"+
+  return "<section class=\"card hero a-hero\"><div class=\"hero-top\"><div class=\"who-block\"><button type=\"button\" class=\"av-btn\" data-tab=\"profile\" aria-label=\""+esc(t("nav_profile"))+"\">"+avatar(u,"lg")+"</button>"+"<div style=\"min-width:0\"><div class=\"greet\">"+t(greetKey(new Date(now).getHours()))+"</div><h2>"+esc(uname(u))+"!</h2><p class=\"slogan\">"+t("slogan")+"</p></div></div><div class=\"trophies\">"+tr+"</div></div>"+
    "<div class=\"chips\"><span class=\"chip\">🔥 "+t("chipStreak",{n:"<b>"+st+"</b>",d:pw("day",st)})+"</span><span class=\"chip\">"+t("chipToday",{a:"<b>"+doneToday+"</b>",b:"<b>"+S.actions.length+"</b>"})+"</span><span class=\"chip\">"+t("chipTotal",{n:"<b>"+v.length+"</b>"})+"</span></div>"+
    "<svg class=\"spark\" viewBox=\"0 0 600 110\" role=\"img\" aria-label=\""+t("sparkAria")+"\"><defs><linearGradient id=\"gLine\" x1=\"0\" x2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--blue)\"/><stop offset=\"1\" style=\"stop-color:var(--pink)\"/></linearGradient><linearGradient id=\"gArea\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" style=\"stop-color:var(--pink);stop-opacity:.22\"/><stop offset=\"1\" style=\"stop-color:var(--pink);stop-opacity:0\"/></linearGradient></defs><path d=\""+area+"\" fill=\"url(#gArea)\"/><path d=\""+line+"\" fill=\"none\" stroke=\"url(#gLine)\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>"+dots+"</svg></section>";
 }
@@ -883,7 +903,7 @@ async function activateSession(session){
 async function loadCloudData(silent){
   var uid=currentUser.id;
   var parts=await Promise.all([
-    sb.from("profiles").select("id,name_uk,name_pl,avatar_hue"),
+    sb.from("profiles").select("id,name_uk,name_pl,avatar_hue,avatar_url"),
     sb.from("actions").select("id,section,emoji,text_uk,text_pl,created_by,sort_order").order("sort_order",{ascending:true}),
     fetchAll("checkins","id,user_id,action_id,kind,created_at",[["created_at",false],["id",false]]),
     fetchAll("reactions","checkin_id,user_id,emoji",[["checkin_id",true],["user_id",true],["emoji",true]]),
@@ -893,11 +913,11 @@ async function loadCloudData(silent){
   var profiles=parts[0].data||[],rows=parts[1].data||[],cks=parts[2],rxs=parts[3],phr=parts[4].data||[];
   var mine=profiles.filter(function(p){return p.id===uid})[0];
   if(!mine)throw new Error(t("auth_noProfile"));
-  var sig=[profiles.length,rows.map(function(r){return r.id+r.section+r.sort_order}).join(","),cks.length,cks.length?cks[0].id:"",rxs.length,phr.length].join("|");
+  var sig=[profiles.length,profiles.map(function(p){return p.name_uk+(p.avatar_url||"")}).join(","),rows.map(function(r){return r.id+r.section+r.sort_order}).join(","),cks.length,cks.length?cks[0].id:"",rxs.length,phr.length].join("|");
   if(silent&&sig===lastSig)return false;
   lastSig=sig;
   currentProfile=mine;
-  USERS=profiles.map(function(p){return {id:p.id,n:{uk:p.name_uk||"Учасник",pl:p.name_pl||p.name_uk||"Uczestnik"},hue:Number(p.avatar_hue)||210,k:1}});
+  USERS=profiles.map(function(p){return {id:p.id,n:{uk:p.name_uk||"Учасник",pl:p.name_pl||p.name_uk||"Uczestnik"},hue:Number(p.avatar_hue)||210,photo:p.avatar_url||null,k:1}});
   var defs={};DEF.forEach(function(a){defs[a.id]=a});
   S.actions=rows.map(function(r){
     var d=defs[r.id];
@@ -966,6 +986,7 @@ document.addEventListener("click",function(ev){
 });
 
 /* ---------- рендер ---------- */
+function isTab(x){return x==="profile"||TABS.some(function(y){return y[0]===x})}
 function navHtml(){
   return TABS.map(function(x){return "<button class=\"nav-btn\" type=\"button\" data-tab=\""+x[0]+"\""+(ui.tab===x[0]?" aria-current=\"page\"":"")+">"+ico(x[2],20)+"<span>"+t(x[1])+"</span></button>"}).join("");
 }
@@ -979,22 +1000,79 @@ function ctrlsHtml(){
 function render(){
   if(!currentUser||!currentProfile)return;
   var app=document.getElementById("app");
-  app.innerHTML=ui.tab==="top"?viewTop():ui.tab==="feed"?viewFeed():ui.tab==="stats"?viewStats():ui.tab==="bingo"?viewBingo():viewDash();
+  app.innerHTML=ui.tab==="profile"?viewProfile():ui.tab==="top"?viewTop():ui.tab==="feed"?viewFeed():ui.tab==="stats"?viewStats():ui.tab==="bingo"?viewBingo():viewDash();
   document.getElementById("bnav").innerHTML=navHtml();
   var me=user(S.actor);
-  document.getElementById("side").innerHTML="<div class=\"brand\">"+(lang==="pl"?"Jakoś się trzymamy":"Ще тримаємось")+"<small>"+t("brandSub")+"</small></div>"+navHtml()+"<div class=\"who\">"+avatar(me,"sm")+" <b>"+esc(uname(me))+"</b></div>";
+  document.getElementById("side").innerHTML="<div class=\"brand\">"+(lang==="pl"?"Jakoś się trzymamy":"Ще тримаємось")+"<small>"+t("brandSub")+"</small></div>"+navHtml()+"<div class=\"who\"><button type=\"button\" class=\"av-btn\" data-tab=\"profile\" aria-label=\""+esc(t("nav_profile"))+"\">"+avatar(me,"sm")+"</button> <b>"+esc(uname(me))+"</b></div>";
   document.getElementById("ctrls").innerHTML=ctrlsHtml();
-  var tb=TABS.filter(function(x){return x[0]===ui.tab})[0];document.getElementById("ttl").textContent=t(tb[1]);
+  var tb=TABS.filter(function(x){return x[0]===ui.tab})[0]||["profile","nav_profile"];document.getElementById("ttl").textContent=t(tb[1]);
   document.getElementById("footTxt").textContent=t("foot");
   if(reduce&&W)drawScene(0);
   document.getElementById("reset").style.display="none";
 }
 function setTab(x){
-  if(!TABS.some(function(y){return y[0]===x}))x="dash";
+  if(!isTab(x))x="dash";
   ui.tab=x;try{if(location.hash.slice(1)!==x)location.hash=x}catch(e){}render();window.scrollTo(0,0);
 }
 
 /* ---------- події ---------- */
+/* ---------- профіль і фото ---------- */
+function viewProfile(){
+  var me=user(S.actor),v=valid().filter(function(c){return c.u===S.actor}),st=streak(S.actor,null),wins=(S.wins&&S.wins[S.actor])||0;
+  var h="<div class=\"pf-wrap\"><section class=\"card pf-card\"><div class=\"pf-top\">"+avatar(me,"xl")+"<div class=\"pf-btns\"><button class=\"btn\" type=\"button\" data-act=\"pf-photo\">"+t("pf_change")+"</button>"+
+   (me.photo?"<button class=\"btn ghost\" type=\"button\" data-act=\"pf-remove\">"+t("pf_remove")+"</button>":"")+
+   "<input type=\"file\" id=\"pf-file\" accept=\"image/*\" hidden></div></div><p class=\"muted\" style=\"font-size:12.5px;margin:10px 0 0\">"+t("pf_hint")+"</p>"+
+   "<form id=\"profile-form\" class=\"pf-form\"><label>"+t("pf_name")+"<input id=\"pf-name\" type=\"text\" maxlength=\"60\" required autocomplete=\"name\" value=\""+esc(me.n[lang])+"\"></label><button class=\"btn\" type=\"submit\">"+t("pf_save")+"</button></form>"+
+   "<div class=\"chips\" style=\"margin-top:16px\"><span class=\"chip\">🔥 "+t("chipStreak",{n:"<b>"+st+"</b>",d:pw("day",st)})+"</span><span class=\"chip\">"+t("chipTotal",{n:"<b>"+v.length+"</b>"})+"</span><span class=\"chip\">🏆 "+t("pf_wins",{n:"<b>"+wins+"</b>"})+"</span></div></section>"+
+   achCard(S.actor)+"</div>";
+  return h;
+}
+function resizeAvatar(file){
+  return new Promise(function(ok,fail){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var s=Math.min(img.width,img.height),size=320,c=document.createElement("canvas");c.width=c.height=size;
+      c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,size,size);
+      URL.revokeObjectURL(url);
+      c.toBlob(function(b){b?ok(b):fail(new Error("auth_notSaved"))},"image/jpeg",0.85);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);fail(new Error("pf_badFile"))};
+    img.src=url;
+  });
+}
+async function setAvatar(file){
+  if(!file||!lockOn("avatar"))return;
+  try{
+    if(!/^image\//.test(file.type))throw new Error("pf_badFile");
+    var blob=await resizeAvatar(file),path=S.actor+"/avatar.jpg";
+    var up=await sb.storage.from("avatars").upload(path,blob,{upsert:true,contentType:"image/jpeg"});
+    if(up.error)throw up.error;
+    var url=sb.storage.from("avatars").getPublicUrl(path).data.publicUrl+"?v="+Date.now();
+    var r=await sb.from("profiles").update({avatar_url:url}).eq("id",S.actor).select("id");
+    if(r.error)throw r.error;
+    if(!r.data||!r.data.length)throw new Error("auth_notSaved");
+    user(S.actor).photo=url;lastSig="";render();toast(t("pf_saved"));
+  }finally{lockOff("avatar")}
+}
+async function removeAvatar(){
+  if(!lockOn("avatar"))return;
+  try{
+    var r=await sb.from("profiles").update({avatar_url:null}).eq("id",S.actor).select("id");
+    if(r.error)throw r.error;
+    if(!r.data||!r.data.length)throw new Error("auth_notSaved");
+    try{await sb.storage.from("avatars").remove([S.actor+"/avatar.jpg"])}catch(e){}
+    user(S.actor).photo=null;lastSig="";render();toast(t("pf_saved"));
+  }finally{lockOff("avatar")}
+}
+async function saveName(name){
+  name=name.trim();if(!name||!lockOn("pname"))return;
+  try{
+    var r=await sb.from("profiles").update({name_uk:name,name_pl:name}).eq("id",S.actor).select("id");
+    if(r.error)throw r.error;
+    if(!r.data||!r.data.length)throw new Error("auth_notSaved");
+    var u=user(S.actor);u.n={uk:name,pl:name};lastSig="";render();toast(t("pf_saved"));
+  }finally{lockOff("pname")}
+}
 /* автопереклад нових дій: UA <-> PL (MyMemory, без ключа); якщо не вийшло, текст лишається як є */
 async function autoTr(text){
   var src=/[а-яіїєґА-ЯІЇЄҐ]/.test(text)?"uk":"pl",dst=src==="uk"?"pl":"uk",out={uk:text,pl:text};
@@ -1120,11 +1198,17 @@ document.addEventListener("click",function(ev){
     deleteCustomAction(id).catch(cloudError);
   }else if(act==="add-open"){ui.addSec=id||null;ui.delArm=null;render()}
   else if(act==="react"){toggleReaction(id,b.getAttribute("data-e")).catch(cloudError)}
+  else if(act==="pf-photo"){var fi=document.getElementById("pf-file");if(fi)fi.click()}
+  else if(act==="pf-remove"){removeAvatar().catch(cloudError)}
   else if(act==="lb-period"){ui.lbPeriod=id;render()}
   else if(act==="tp"){ui.tp=id;render()}
   else if(act==="formula"){ui.formula=!ui.formula;render()}
   else if(act==="bingo-new"){createBingoCard().catch(cloudError)}
   else if(act==="bingo-mark"){markBingoCell(+b.getAttribute("data-i"),ev).catch(cloudError)}
+});
+document.addEventListener("change",function(ev){
+  var el=ev.target;
+  if(el&&el.id==="pf-file"&&el.files&&el.files[0]){var fl=el.files[0];el.value="";setAvatar(fl).catch(cloudError)}
 });
 document.addEventListener("submit",function(ev){
   var f=ev.target;
@@ -1136,13 +1220,27 @@ document.addEventListener("submit",function(ev){
     (async function(){
       var tx=document.getElementById("na-text").value.trim();if(!tx)return;
       var em=document.getElementById("na-emoji").value.trim()||"⭐";
-      var tr=await autoTr(tx);
+      var trIn=document.getElementById("na-tr");
+      if(!trIn){
+        var btn=f.querySelector("button[type=submit]");btn.disabled=true;
+        var g=await autoTr(tx);btn.disabled=false;
+        var src=/[а-яіїєґА-ЯІЇЄҐ]/.test(tx)?"uk":"pl",dst=src==="uk"?"pl":"uk";
+        var wrap=document.createElement("label");wrap.className="trbox";
+        wrap.innerHTML="<span>"+esc(t("trCheck",{l:dst==="pl"?"PL":"UA"}))+"</span><input type=\"text\" id=\"na-tr\" maxlength=\"160\" autocomplete=\"off\">";
+        f.insertBefore(wrap,f.querySelector(".full"));
+        var inp=wrap.querySelector("input");inp.value=g[dst];f.setAttribute("data-src",src);
+        document.getElementById("na-text").readOnly=true;btn.textContent=t("trSave");inp.focus();return;
+      }
+      var srcL=f.getAttribute("data-src")||"uk",dstL=srcL==="uk"?"pl":"uk",tr={};
+      tr[srcL]=tx;tr[dstL]=trIn.value.trim()||tx;
       var action={id:"u"+Date.now().toString(36),section:f.getAttribute("data-sec"),emoji:em,text_uk:tr.uk,text_pl:tr.pl,created_by:S.actor,sort_order:S.actions.length+1};
       var ins=await sb.from("actions").insert(action).select("id,section,emoji,text_uk,text_pl,created_by,sort_order").single();
       if(ins.error)throw ins.error;
       S.actions.push({id:ins.data.id,sec:ins.data.section,emoji:ins.data.emoji,text:{uk:ins.data.text_uk,pl:ins.data.text_pl},custom:true});
       ui.addSec=null;render();toast(t("tActAdd"));
     })().catch(cloudError);
+  }else if(f.id==="profile-form"){
+    saveName(document.getElementById("pf-name").value).catch(cloudError);
   }else if(f.id==="suggest-form"){
     (async function(){
       var ph=document.getElementById("bg-new").value.trim();if(!ph)return;
@@ -1157,7 +1255,7 @@ document.addEventListener("submit",function(ev){
 document.addEventListener("change",function(e){
   if(e.target.id==="lb-action"){ui.lbAction=e.target.value;render()}
 });
-window.addEventListener("hashchange",function(){var x=location.hash.slice(1);if(x&&x!==ui.tab&&TABS.some(function(y){return y[0]===x}))setTab(x)});
+window.addEventListener("hashchange",function(){var x=location.hash.slice(1);if(x&&x!==ui.tab&&isTab(x))setTab(x)});
 
 /* ---------- новорічний фон ---------- */
 var sc=document.getElementById("scene"),fxc=document.getElementById("fx"),cx=sc.getContext("2d"),fx=fxc.getContext("2d");
@@ -1265,7 +1363,7 @@ function loop(ts){
 
 /* ---------- старт ---------- */
 applyPrefs();
-var h0=location.hash.slice(1);ui.tab=TABS.some(function(x){return x[0]===h0})?h0:"dash";
+var h0=location.hash.slice(1);ui.tab=isTab(h0)?h0:"dash";
 resize();window.addEventListener("resize",resize);
 if(libOk){showLoading("auth_connecting");initAuth();}else{showFatal();}
 if(reduce){drawScene(0);if(window.matchMedia){var mq=window.matchMedia("(prefers-color-scheme: light)");if(mq.addEventListener)mq.addEventListener("change",function(){drawScene(0)})}}
